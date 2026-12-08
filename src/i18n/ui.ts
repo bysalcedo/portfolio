@@ -2,8 +2,8 @@ export const languages = { es: 'Español', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 
 export const routes = {
-  es: { home: '/', cases: '/casos/', blog: '/blog/', cv: '/cv/', rss: '/rss.xml' },
-  en: { home: '/en/', cases: '/en/cases/', blog: '/en/blog/', cv: '/en/cv/', rss: '/en/rss.xml' },
+  es: { home: '/', cases: '/casos/', blog: '/blog/', cv: '/cv/', rss: '/rss.xml', privacy: '/privacidad/' },
+  en: { home: '/en/', cases: '/en/cases/', blog: '/en/blog/', cv: '/en/cv/', rss: '/en/rss.xml', privacy: '/en/privacy/' },
 } as const;
 
 export const contact = {
@@ -107,6 +107,10 @@ export const ui = {
     'draft': 'borrador',
 
 
+    'privacy.title': 'Privacidad y aviso legal',
+    'privacy.description': 'Qué datos trata bysalcedo.com: sin cookies ni formularios, solo registros del servidor y estadísticas agregadas de Cloudflare. Titular, derechos y condiciones.',
+    'privacy.lead': 'Sin cookies, sin formularios y sin seguimiento entre webs. Aquí está el detalle.',
+
     '404.title': 'Esta página no existe',
     '404.back': 'Volver al inicio',
   },
@@ -203,6 +207,10 @@ export const ui = {
     'post.onlyIn': 'Only available in Spanish for now.',
     'draft': 'draft',
 
+
+    'privacy.title': 'Privacy and legal notice',
+    'privacy.description': 'What data bysalcedo.com processes: no cookies or forms, only server logs and aggregate Cloudflare statistics. Owner, your rights and terms of use.',
+    'privacy.lead': 'No cookies, no forms and no cross-site tracking. Here are the details.',
 
     '404.title': 'This page does not exist',
     '404.back': 'Back to home',
