@@ -39,14 +39,15 @@ jobs:
 
       - run: npm ci
 
+      - run: npx astro check
+
+      - run: npm run build
+
+      # Tras el build: revisa el fuente, public/ y dist/, que es lo que se publica.
       - name: Saneado del contenido publico
         env:
           SANITIZE_DENYLIST: ${{ secrets.SANITIZE_DENYLIST }}
         run: npm run sanitize
-
-      - run: npx astro check
-
-      - run: npm run build
 
       - name: Build de revision (con borradores)
         run: npx astro build --outDir dist-preview
@@ -58,6 +59,24 @@ jobs:
         with:
           args: --offline --root-dir ${{ github.workspace }}/dist --no-progress 'dist/**/*.html'
           fail: true
+
+      # Arranca la imagen (amd64) y comprueba que nginx acepta la config y responde como en produccion.
+      - name: Prueba de humo de la imagen
+        run: |
+          docker build -q -t portfolio-smoke .
+          docker run -d --name smoke -p 8080:8080 --read-only --tmpfs /tmp --tmpfs /etc/nginx/conf.d:uid=101,gid=101 portfolio-smoke
+          for i in $(seq 1 20); do curl -fsS -o /dev/null http://localhost:8080/healthz && break; sleep 0.5; done
+          expect() { want=$1; shift; got=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$@"); echo "$* -> $got"; [ "$got" = "$want" ]; }
+          expect '200 ' http://localhost:8080/
+          expect '301 http://localhost:8080/' http://localhost:8080/index.html
+          expect '301 http://localhost:8080/blog/' http://localhost:8080/blog/index.html
+          expect '301 https://bysalcedo.com/cv/' -H 'Host: www.bysalcedo.com' http://localhost:8080/cv/
+          expect '404 ' http://localhost:8080/noexiste
+          expect '200 ' http://localhost:8080/.well-known/security.txt
+          expect '200 ' http://localhost:8080/og/es/blog/fsync-etcd-cp03.png
+          curl -sI http://localhost:8080/ | grep -qi '^strict-transport-security: max-age=31536000.$'
+          curl -sI http://localhost:8080/ | grep -qi '^content-security-policy:'
+          docker rm -f smoke
 
       - name: Tag
         id: tag
