@@ -16,7 +16,7 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown, ext
   props: { style, children, ...extra },
 });
 
-export async function ogImage(label: string, title: string): Promise<Uint8Array> {
+export async function ogImage(label: string, title: string): Promise<Uint8Array<ArrayBuffer>> {
   const size = title.length > 60 ? 64 : title.length > 36 ? 76 : 92;
   const tree =
     // satori suma padding y borde al tamano: 1040 + 2x80 = 1200 y 470 + 2x72 + 16 = 630.
@@ -29,7 +29,7 @@ export async function ogImage(label: string, title: string): Promise<Uint8Array>
     ]),
   ]);
   const svg = await satori(tree as never, { width: 1200, height: 630, fonts: [{ name: 'Archivo Black', data: font, weight: 400, style: 'normal' }] });
-  return new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng();
+  return new Uint8Array(new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng());
 }
 
 export const ogPath = (lang: string, kind: string, slug: string) => `/og/${lang}/${kind}/${slug}.png`;
