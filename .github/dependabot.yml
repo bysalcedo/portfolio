@@ -10,6 +10,11 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    # @astrojs/check pide typescript ^5 || ^6 como peer: la 7 rompe npm ci (ERESOLVE).
+    # Quitar cuando @astrojs/check la admita.
+    ignore:
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

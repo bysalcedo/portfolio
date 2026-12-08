@@ -1,6 +1,6 @@
 ---
 title: El test de restauración que tumbaba un control plane
-description: Cada domingo, la prueba automática de backups reiniciaba el API server de un nodo. El cuello no era el disco del nodo, sino el pool ZFS que compartía con los datos restaurados.
+description: "Cada domingo, la prueba de backups reiniciaba el API server de un nodo. El cuello no era su disco, sino el pool ZFS que compartía con los datos restaurados."
 date: 2026-11-23
 draft: false
 format: postmortem

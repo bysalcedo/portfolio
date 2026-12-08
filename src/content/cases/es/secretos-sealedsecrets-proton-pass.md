@@ -1,6 +1,6 @@
 ---
 title: Secretos en git sin secretos en git
-description: SealedSecrets para guardar credenciales cifradas en el repositorio, con un gestor de contraseñas como fuente de verdad y un acceso auditado para los agentes de IA.
+description: "SealedSecrets para guardar credenciales cifradas en el repositorio, con un gestor de contraseñas como fuente de verdad y acceso auditado para agentes de IA."
 date: 2026-10-09
 draft: false
 kind: Seguridad

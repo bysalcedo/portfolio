@@ -1,6 +1,6 @@
 ---
 title: Agentes de IA en un cluster de verdad, con límites
-description: Cómo opero Ebro con Claude Code y MCP sin darle las llaves de todo. Auditores que solo leen, operadores que solo actúan con alguien delante y cambios que siempre pasan por una pull request.
+description: "Cómo opero Ebro con Claude Code y MCP sin darle todas las llaves: auditores que solo leen, operadores vigilados y cambios siempre por pull request."
 date: 2026-11-25
 draft: false
 format: articulo

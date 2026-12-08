@@ -1,6 +1,6 @@
 ---
 title: NetworkPolicy across 40 namespaces without cutting DNS
-description: Locking down the network between applications on a cluster that is already in use, without breaking the one thing that cannot break. The order mattered more than the rules.
+description: "Locking down the network between apps on a cluster already in use, without breaking the one thing that cannot break. Order mattered more than rules."
 date: 2026-11-17
 draft: false
 format: articulo

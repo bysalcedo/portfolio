@@ -1,6 +1,6 @@
 ---
 title: Cómo audito un homelab que usa toda la familia
-description: Cinco auditorías en ocho meses. Verificar en vivo y no sobre la documentación, herramientas fijadas por versión, agentes que solo leen y ningún hallazgo sin evidencia, dueño ni decisión.
+description: "Cinco auditorías en ocho meses: verificar en vivo, herramientas fijadas por versión, agentes que solo leen y ningún hallazgo sin evidencia, dueño y decisión."
 date: 2026-11-27
 draft: false
 format: articulo
