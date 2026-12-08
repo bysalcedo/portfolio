@@ -55,8 +55,9 @@ const person = {
     {alt && <link rel="alternate" hreflang={lang} href={canonical} />}
     {alt && <link rel="alternate" hreflang={other} href={new URL(alt, Astro.site)} />}
     {alt && <link rel="alternate" hreflang="x-default" href={lang === 'es' ? canonical : new URL(alt, Astro.site)} />}
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daniel Salcedo" href={r.rss} />
     <meta name="theme-color" content="#070D0A" />
