@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const cv = loadCv(lang);
 const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.fullSubject'))}`;
 ---
-<Base lang={lang} section="cv" title={t(lang, 'cv.title')} description={cv.headline} alt={routes[otherLang(lang)].cv}>
+<Base lang={lang} section="cv" title={t(lang, 'cv.title')} description={t(lang, 'cv.description')} alt={routes[otherLang(lang)].cv}>
   <div class="cv page wrap">
     <header>
       <h1 class="cv-name">{cv.name}</h1>
