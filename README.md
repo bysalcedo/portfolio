@@ -20,6 +20,7 @@ npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZ
 | Casos de estudio | `src/content/cases/{es,en}/*.md` |
 | Postmortems | `src/content/blog/{es,en}/*.md` |
 | Textos de la interfaz | `src/i18n/ui.ts` |
+| Privacidad y aviso legal (fecha al final; revisarla si cambia el hosting o la analitica) | `src/views/Privacy.astro` |
 
 Una entrada solo se publica con `draft: false`. Si falta la version inglesa, `/en/` sirve la espanola
 marcada como `ES`.

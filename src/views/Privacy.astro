@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact, otherLang, routes, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const mail = `mailto:${contact.email}`;
+---
+<Base lang={lang} title={t(lang, 'privacy.title')} description={t(lang, 'privacy.description')} alt={routes[otherLang(lang)].privacy}>
+  <div class="page wrap">
+    <header class="page-head">
+      <h1 class="display">{t(lang, 'privacy.title')}</h1>
+      <p>{t(lang, 'privacy.lead')}</p>
+    </header>
+    {lang === 'es' ? (
+      <div class="prose">
+        <h2>Quién está detrás</h2>
+        <p>Esta web es personal y sin actividad comercial. El titular y responsable de los datos es Daniel Salcedo, en Cantabria (España). Contacto: <a href={mail}>{contact.email}</a>.</p>
+
+        <h2>Qué datos se tratan</h2>
+        <ul>
+          <li><strong>Cookies:</strong> ninguna. Tampoco se guarda nada en el almacenamiento local del navegador, así que no hay aviso de cookies que aceptar.</li>
+          <li><strong>Formularios:</strong> no hay. Si me escribes por correo, uso tu dirección y tu mensaje solo para contestarte, y los borro cuando dejan de hacer falta.</li>
+          <li><strong>Registros del servidor:</strong> como cualquier servidor web, guarda la IP, la fecha, la página pedida y el navegador de cada visita. Sirven solo para seguridad y diagnóstico, no se cruzan con nada y se conservan el tiempo necesario para eso.</li>
+          <li><strong>Estadísticas:</strong> Cloudflare Web Analytics cuenta visitas de forma agregada, sin cookies y sin seguir a nadie entre webs.</li>
+          <li><strong>Tarjeta en vivo:</strong> la portada pregunta a mi cluster de casa (<code>ebro.bysalcedo.com</code>) qué pod y qué nodo contestan. Esa petición no lleva datos tuyos más allá de los técnicos de cualquier petición web.</li>
+        </ul>
+        <p>No hay fuentes, vídeos ni scripts de terceros aparte del de estadísticas de Cloudflare.</p>
+
+        <h2>Quién más interviene</h2>
+        <p>Cloudflare, Inc. hace de proxy, CDN y protección de la web, y trata la IP y los datos técnicos de cada petición. La web se sirve desde una máquina de Oracle Cloud en Madrid. Cloudflare puede tratar datos fuera de la UE con las garantías del Marco de Privacidad de Datos UE-EE. UU. y las cláusulas contractuales tipo.</p>
+
+        <h2>Base legal</h2>
+        <p>Interés legítimo en mantener la web segura y saber cuántas visitas recibe (art. 6.1.f del RGPD). Si me escribes, tu consentimiento al hacerlo (art. 6.1.a).</p>
+
+        <h2>Tus derechos</h2>
+        <p>Puedes pedir acceso, rectificación, supresión, limitación u oposición escribiendo a <a href={mail}>{contact.email}</a>. Si crees que no lo he atendido bien, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es/">aepd.es</a>).</p>
+
+        <h2>Condiciones de uso</h2>
+        <p>Los textos son míos y reflejan mi experiencia; no son asesoramiento profesional y los aplicas bajo tu responsabilidad. Puedes citarlos enlazando a la fuente. Las marcas que aparecen son de sus dueños. Los enlaces externos llevan a webs que no controlo.</p>
+
+        <p class="soft">Última actualización: 8 de diciembre de 2026.</p>
+      </div>
+    ) : (
+      <div class="prose">
+        <h2>Who runs this site</h2>
+        <p>This is a personal, non-commercial website. The owner and data controller is Daniel Salcedo, in Cantabria, Spain. Contact: <a href={mail}>{contact.email}</a>.</p>
+
+        <h2>What data is processed</h2>
+        <ul>
+          <li><strong>Cookies:</strong> none. Nothing is stored in your browser’s local storage either, so there is no cookie banner to accept.</li>
+          <li><strong>Forms:</strong> there are none. If you email me, I use your address and message only to reply, and delete them when no longer needed.</li>
+          <li><strong>Server logs:</strong> like any web server, it records the IP address, date, requested page and browser of each visit. They are used only for security and troubleshooting, never combined with anything else, and kept only as long as that requires.</li>
+          <li><strong>Statistics:</strong> Cloudflare Web Analytics counts visits in aggregate, without cookies and without tracking anyone across sites.</li>
+          <li><strong>Live card:</strong> the home page asks my home cluster (<code>ebro.bysalcedo.com</code>) which pod and node answer. That request carries no data about you beyond the technical data of any web request.</li>
+        </ul>
+        <p>There are no third-party fonts, videos or scripts apart from Cloudflare’s analytics script.</p>
+
+        <h2>Who else is involved</h2>
+        <p>Cloudflare, Inc. acts as proxy, CDN and protection for the site and processes the IP address and technical data of each request. The site is served from an Oracle Cloud machine in Madrid. Cloudflare may process data outside the EU under the EU-US Data Privacy Framework and standard contractual clauses.</p>
+
+        <h2>Legal basis</h2>
+        <p>Legitimate interest in keeping the site secure and knowing how many visits it gets (GDPR Art. 6(1)(f)). If you email me, your consent in doing so (Art. 6(1)(a)).</p>
+
+        <h2>Your rights</h2>
+        <p>You can request access, rectification, erasure, restriction or objection by writing to <a href={mail}>{contact.email}</a>. If you think I have not handled it properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es/">aepd.es</a>).</p>
+
+        <h2>Terms of use</h2>
+        <p>The texts are mine and reflect my own experience; they are not professional advice and you apply them at your own risk. You may quote them with a link to the source. Trademarks belong to their owners. External links lead to sites I do not control.</p>
+
+        <p class="soft">Last updated: 8 December 2026.</p>
+      </div>
+    )}
+  </div>
+</Base>
