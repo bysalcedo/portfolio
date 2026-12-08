@@ -1,6 +1,6 @@
 # El sitio se construye en CI (npm run build) antes de esta imagen:
 # aqui solo se copia dist/, asi el multi-arch (amd64 para el cluster, arm64 para OCI) no compila nada.
-FROM nginxinc/nginx-unprivileged:1.30.6-alpine@sha256:782bb89768cc87b7f95c18b95baa1af250e5d451f26794f59363540161147c01
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
 # Lo sobreescribe el Deployment con el nombre del nodo (downward API) o el compose de OCI.
 ENV NODE_NAME=desconocido
