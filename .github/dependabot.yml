@@ -1,0 +1,25 @@
+# Actualizaciones de dependencias. Dependabot y no Renovate: el Renovate del homelab solo procesa
+# k3s-rancher, y las PR de Dependabot si disparan la CI (las de un GITHUB_TOKEN no).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      npm:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday

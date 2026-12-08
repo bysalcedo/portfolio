@@ -12,6 +12,12 @@ server {
         return 301 https://bysalcedo.com$request_uri;
     }
 
+    # /index.html (o /blog/index.html) duplica la URL con barra: 301 a la canonica. Con $request_uri
+    # y no con una location, porque la directiva index redirige por dentro a /index.html.
+    if ($request_uri ~ "^([^?]*/)index\.html(\?.*)?$") {
+        return 301 $1$2;
+    }
+
     gzip on;
     gzip_types text/css application/javascript text/javascript application/json image/svg+xml application/xml text/plain;
 

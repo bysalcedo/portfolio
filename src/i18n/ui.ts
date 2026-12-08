@@ -91,7 +91,7 @@ export const ui = {
 
     'cv.title': 'Curriculum',
     'cv.description':
-      'CV de Daniel Salcedo, ingeniero cloud y de plataforma: Technical Lead y arquitecto cloud en Minsait (Indra), landing zones en Azure, AWS, Google Cloud y OCI como código.',
+      'CV de Daniel Salcedo, ingeniero cloud y de plataforma: Technical Lead y arquitecto cloud en Minsait (Indra), landing zones en Azure, AWS, Google Cloud y OCI.',
     'cv.now': 'Ahora',
     'cv.home': 'En casa',
     'cv.cases': 'Ver los casos de estudio',
@@ -113,7 +113,7 @@ export const ui = {
   en: {
     'site.title': 'Daniel Salcedo, cloud engineer',
     'site.description':
-      'Cloud and platform engineer in Cantabria, Spain. I design and run Ebro, a six-node Kubernetes cluster: GitOps, tested backups, observability and real case studies.',
+      'Cloud and platform engineer in Cantabria, Spain. I design and run Ebro, a six-node Kubernetes cluster: GitOps, tested backups, observability, case studies.',
     'nav.cases': 'Case studies',
     'nav.blog': 'Blog',
     'nav.cv': 'Resume',
@@ -188,7 +188,7 @@ export const ui = {
 
     'cv.title': 'Resume',
     'cv.description':
-      'Resume of Daniel Salcedo, cloud and platform engineer: Technical Lead and Cloud Architect at Minsait (Indra), landing zones on Azure, AWS, Google Cloud and OCI as code.',
+      'Resume of Daniel Salcedo, cloud and platform engineer: Technical Lead and Cloud Architect at Minsait (Indra), landing zones on Azure, AWS, GCP and OCI.',
     'cv.now': 'Now',
     'cv.home': 'At home',
     'cv.cases': 'See the case studies',

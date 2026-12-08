@@ -9,7 +9,7 @@ servido por nginx desde el cluster Ebro (y despues desde una VM de Oracle Cloud)
 npm ci
 npm run dev                     # los borradores (draft: true) se ven en dev
 SHOW_DRAFTS=1 npm run build     # build local con borradores, para revisarlos
-npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZE_DENYLIST
+npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZE_DENYLIST (src, public y dist)
 ```
 
 ## Contenido
