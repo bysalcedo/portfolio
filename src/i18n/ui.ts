@@ -90,6 +90,8 @@ export const ui = {
     'close.source': 'Código',
 
     'cv.title': 'Curriculum',
+    'cv.description':
+      'CV de Daniel Salcedo, ingeniero cloud y de plataforma: Technical Lead y arquitecto cloud en Minsait (Indra), landing zones en Azure, AWS, Google Cloud y OCI como código.',
     'cv.now': 'Ahora',
     'cv.home': 'En casa',
     'cv.cases': 'Ver los casos de estudio',
@@ -185,6 +187,8 @@ export const ui = {
     'close.source': 'Source',
 
     'cv.title': 'Resume',
+    'cv.description':
+      'Resume of Daniel Salcedo, cloud and platform engineer: Technical Lead and Cloud Architect at Minsait (Indra), landing zones on Azure, AWS, Google Cloud and OCI as code.',
     'cv.now': 'Now',
     'cv.home': 'At home',
     'cv.cases': 'See the case studies',
