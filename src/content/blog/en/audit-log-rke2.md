@@ -1,6 +1,6 @@
 ---
 title: The audit log that had been off for four months
-description: The API server's audit log stopped being written in May and nobody noticed. Turning it back on properly meant understanding how RKE2 wires it up and writing a policy that would not fill the disk.
+description: "The API server audit log stopped in May and nobody noticed. Fixing it meant learning how RKE2 wires it up and writing a policy that won't fill the disk."
 date: 2026-10-04
 draft: false
 format: articulo

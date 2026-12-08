@@ -1,6 +1,6 @@
 ---
 title: How I audit a homelab the whole family uses
-description: Five audits in eight months. Verify live rather than against the documentation, tools pinned by version, agents that only read, and no finding without evidence, an owner and a decision.
+description: "Five audits in eight months: verify live, not against the docs; pinned tools; read-only agents; no finding without evidence, an owner and a decision."
 date: 2026-11-27
 draft: false
 format: articulo

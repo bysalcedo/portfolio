@@ -1,6 +1,6 @@
 ---
 title: El audit log que llevaba cuatro meses apagado
-description: El registro de auditoría del API server dejó de escribirse en mayo y nadie se enteró. Volver a encenderlo bien costó entender cómo lo monta RKE2 y escribir una política que no llenara el disco.
+description: "El registro de auditoría del API server dejó de escribirse en mayo y nadie se enteró. Arreglarlo exigió entender RKE2 y una política que no llenara el disco."
 date: 2026-10-04
 draft: false
 format: articulo

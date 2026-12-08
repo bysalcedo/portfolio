@@ -1,6 +1,6 @@
 ---
 title: The restore test that took down a control plane
-description: Every Sunday the automated backup test restarted one node's API server. The bottleneck was not the node's disk but the ZFS pool it shared with the restored data.
+description: "Every Sunday the backup test restarted a node's API server. The bottleneck was not the node's disk but the ZFS pool it shared with the restored data."
 date: 2026-11-23
 draft: false
 format: postmortem

@@ -1,6 +1,6 @@
 ---
 title: El sync forzado que borraba volúmenes
-description: Dos PersistentVolumeClaim desaparecieron dos días seguidos sin que nadie los borrara. El culpable era una automatización pensada para arreglar desincronizaciones.
+description: "Dos PersistentVolumeClaim desaparecieron dos días seguidos sin que nadie los borrara. El culpable: una automatización pensada para arreglar desincronizaciones."
 date: 2026-09-11
 draft: false
 stack: [ArgoCD, Kubernetes, n8n, PersistentVolumes]

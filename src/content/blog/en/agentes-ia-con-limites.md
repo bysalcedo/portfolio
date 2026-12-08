@@ -1,6 +1,6 @@
 ---
 title: AI agents on a real cluster, with limits
-description: How I run Ebro with Claude Code and MCP without handing over every key. Auditors that only read, operators that only act with someone watching, and changes that always go through a pull request.
+description: "How I run Ebro with Claude Code and MCP without handing over every key: read-only auditors, supervised operators and every change through a pull request."
 date: 2026-11-25
 draft: false
 format: articulo
