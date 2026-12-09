@@ -166,7 +166,7 @@ export const ui = {
     'cases.title': 'Case studies',
     'cases.intro': 'Real problems, the decision I made and what can be measured from the outcome.',
     'cases.all': 'All case studies',
-    'blog.title': 'Blog',
+    'blog.title': 'Engineering blog',
     'blog.intro': 'Articles about what I build and postmortems of what breaks: what happened, why, and what changed afterwards.',
     'blog.postmortem': 'Postmortem',
     'blog.articulo': 'Article',
