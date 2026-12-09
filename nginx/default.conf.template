@@ -7,11 +7,6 @@ server {
     server_tokens off;
     absolute_redirect off;
 
-    # En OCI el tunel manda tambien www aqui: redireccion permanente al apex.
-    if ($host = www.bysalcedo.com) {
-        return 301 https://bysalcedo.com$request_uri;
-    }
-
     # /index.html (o /blog/index.html) duplica la URL con barra: 301 a la canonica. Con $request_uri
     # y no con una location, porque la directiva index redirige por dentro a /index.html.
     if ($request_uri ~ "^([^?]*/)index\.html(\?.*)?$") {

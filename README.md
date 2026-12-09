@@ -28,11 +28,18 @@ marcada como `ES`.
 Sin fotos: el diseno es solo tipografia (Archivo Black para titulares, monoespaciada para etiquetas)
 sobre la paleta de /bySalcedo. `public/og.png` se genera a mano con el mismo estilo que el hero.
 
-## Imagen
+## Despliegue
 
-CI (`.github/workflows/ci.yml`) construye el sitio, comprueba enlaces y publica
-`ghcr.io/bysalcedo/portfolio:<sha8>` para amd64 y arm64 en cada push a `main`. El tag desplegado no
-lo toca CI: se sube con un PR en k3s-rancher.
+CI (`.github/workflows/ci.yml`) construye el sitio, lo sanea y comprueba enlaces. En cada push a
+`main`, el job `deploy` publica `dist/` en Cloudflare Workers (`wrangler.jsonc`), que sirve
+`bysalcedo.com`: assets estaticos con las cabeceras de `public/_headers`, y `worker/index.js` solo
+para `/served-by.json`. Rollback: `npx wrangler rollback`.
+
+## Imagen (revision iam)
+
+CI publica tambien `ghcr.io/bysalcedo/portfolio:<sha8>-preview` (amd64, con borradores) para la
+instancia de revision del cluster, detras de Authentik. El tag desplegado no lo toca CI: se sube con
+un PR en k3s-rancher.
 
 nginx (`nginx/`) pone las cabeceras de seguridad y responde `/served-by.json` con el pod y el nodo
 (`NODE_NAME`) que sirven la visita, y `/healthz`.
