@@ -1,0 +1,11 @@
+// www.bysalcedo.com: solo un 301 al apex, conservando ruta y query. Worker aparte del de la web
+// porque en esta un Worker por host obligaria a ejecutar codigo en todas las peticiones. Lo
+// despliega el job deploy de .github/workflows/ci.yml, tras el de la web.
+{
+  "name": "portfolio-www",
+  "main": "index.js",
+  "compatibility_date": "2026-12-08",
+  "routes": [{ "pattern": "www.bysalcedo.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

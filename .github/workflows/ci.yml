@@ -160,3 +160,12 @@ jobs:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.172.1"
           command: deploy
+
+      # www.bysalcedo.com: Worker aparte que solo redirige al apex (www/wrangler.jsonc).
+      - name: Deploy de la redireccion de www
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.172.1"
+          command: deploy --config www/wrangler.jsonc
