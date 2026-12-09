@@ -1,0 +1,19 @@
+# Cabeceras de Workers Static Assets: las mismas que nginx/security-headers.conf (que sigue para la
+# imagen de iam). Si se cambia una, cambiar la otra. Reglas en orden: una cabecera repetida se une
+# con coma, por eso las rutas concretas van despues de /* y quitan antes el Cache-Control con "!".
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://ebro.bysalcedo.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: no-cache
+
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
