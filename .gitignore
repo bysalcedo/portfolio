@@ -5,3 +5,4 @@ dist-preview/
 # Originales descargados por la skill de diseno: en el repo van las versiones webp de public/img.
 assets/
 .taste-skill/
+.wrangler/

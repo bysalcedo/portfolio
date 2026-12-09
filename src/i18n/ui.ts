@@ -33,7 +33,7 @@ export const ui = {
     'term.title': 'ebro · en vivo',
     'term.comment': '# respuesta del cluster en {ms} ms, desde Cantabria',
     'term.label': 'Datos en vivo: qué pod y qué nodo del cluster Ebro han contestado a esta visita.',
-    'term.offline': '# Ebro no responde ahora mismo; esta página la sirve el respaldo en Oracle Cloud',
+    'term.offline': '# Ebro no responde ahora mismo; esta página la sirve el edge de Cloudflare',
 
     'now.title': 'Ahora',
     'now.updated': 'Actualizado el 27 de noviembre de 2026',
@@ -85,7 +85,7 @@ export const ui = {
     'contact.intro': 'Si buscas a alguien así para tu equipo, escríbeme.',
     'contact.mailSubject': 'Hola Daniel',
 
-    'close.served.fallback': 'Web estática servida desde Oracle Cloud; la tarjeta en vivo la contesta Ebro, desde Cantabria.',
+    'close.served.fallback': 'Web estática servida desde el edge de Cloudflare; la tarjeta en vivo la contesta Ebro, desde Cantabria.',
     'close.served': 'Esta página la ha servido {pod} en {node}.',
     'close.source': 'Código',
 
@@ -134,7 +134,7 @@ export const ui = {
     'term.title': 'ebro · live',
     'term.comment': '# cluster answered in {ms} ms, from Cantabria',
     'term.label': 'Live data: which pod and which node of the Ebro cluster answered this visit.',
-    'term.offline': '# Ebro is not answering right now; this page is served by the backup on Oracle Cloud',
+    'term.offline': '# Ebro is not answering right now; this page is served by the Cloudflare edge',
 
     'now.title': 'Now',
     'now.updated': 'Updated on 27 November 2026',
@@ -186,7 +186,7 @@ export const ui = {
     'contact.intro': 'If you are looking for someone like this for your team, write to me.',
     'contact.mailSubject': 'Hello Daniel',
 
-    'close.served.fallback': 'Static site served from Oracle Cloud; the live card is answered by Ebro, from Cantabria.',
+    'close.served.fallback': 'Static site served from the Cloudflare edge; the live card is answered by Ebro, from Cantabria.',
     'close.served': 'This page was served by {pod} on {node}.',
     'close.source': 'Source',
 

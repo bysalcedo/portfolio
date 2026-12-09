@@ -12,8 +12,8 @@
   }, 2500));
 })();
 
-// Pie: que servidor ha entregado esta pagina (nginx responde /served-by.json en el mismo origen:
-// un pod de Ebro o la VM de Oracle Cloud).
+// Pie: que servidor ha entregado esta pagina (/served-by.json en el mismo origen:
+// nginx en un pod de Ebro, o worker/index.js en el edge de Cloudflare).
 (() => {
   const foot = document.querySelector('[data-served]');
   if (!foot) return;
