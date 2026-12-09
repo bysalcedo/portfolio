@@ -12,6 +12,8 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/served-by.json"]
   },
+  // Fase 2: hostname de prueba. En la fase 3 pasa a bysalcedo.com (custom domain).
+  "routes": [{ "pattern": "edge.bysalcedo.com", "custom_domain": true }],
   // Sin URL publica en workers.dev ni preview URLs: iam lleva borradores y sigue en el cluster.
   "workers_dev": false,
   "preview_urls": false
