@@ -1,8 +1,8 @@
 # El sitio se construye en CI (npm run build) antes de esta imagen:
-# aqui solo se copia dist/, asi el multi-arch (amd64 para el cluster, arm64 para OCI) no compila nada.
+# aqui solo se copia dist/. Solo la usa la revision iam del cluster (amd64): la web publica va en Workers.
 FROM nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
-# Lo sobreescribe el Deployment con el nombre del nodo (downward API) o el compose de OCI.
+# Lo sobreescribe el Deployment con el nombre del nodo (downward API).
 ENV NODE_NAME=desconocido
 
 # dist-preview: build con SHOW_DRAFTS=1 para la imagen <sha8>-preview de la instancia de revision.

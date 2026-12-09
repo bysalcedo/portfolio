@@ -4,8 +4,9 @@ name: CI
 # PR: construye, comprueba y prueba la imagen sin publicarla.
 # Push a main (o ejecucion manual en main): el job deploy publica dist/ en Cloudflare Workers,
 # que sirve bysalcedo.com (wrangler.jsonc). Ademas, el build publica
-# ghcr.io/bysalcedo/portfolio:<sha8> para amd64 (cluster) y arm64 (OCI), y <sha8>-preview (solo amd64) con los borradores visibles, para la instancia de revision
-# detras de Authentik.
+# ghcr.io/bysalcedo/portfolio:<sha8>-preview (amd64) con los borradores visibles, para la
+# instancia de revision iam detras de Authentik. Desde el 2026-12-09 no se publica <sha8> ni
+# arm64: eran para la VM de OCI, que ya no sirve la web.
 # CI no toca el tag desplegado: el bump es un PR en k3s-rancher, a proposito.
 # Sin provenance: la atestacion copia el payload del evento de push, que lleva el email de la cuenta.
 
@@ -82,7 +83,6 @@ jobs:
           expect '200 ' http://localhost:8080/
           expect '301 http://localhost:8080/' http://localhost:8080/index.html
           expect '301 http://localhost:8080/blog/' http://localhost:8080/blog/index.html
-          expect '301 https://bysalcedo.com/cv/' -H 'Host: www.bysalcedo.com' http://localhost:8080/cv/
           expect '404 ' http://localhost:8080/noexiste
           expect '200 ' http://localhost:8080/.well-known/security.txt
           expect '200 ' http://localhost:8080/og/es/blog/fsync-etcd-cp03.png
@@ -94,7 +94,6 @@ jobs:
         id: tag
         run: echo "tag=$(git rev-parse --short=8 HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Login en ghcr.io
@@ -104,19 +103,6 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Build (y push en main)
-        env:
-          BUILDX_METADATA_PROVENANCE: disabled
-          DOCKER_BUILD_RECORD_UPLOAD: "false"
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name == 'push' }}
-          tags: ghcr.io/bysalcedo/portfolio:${{ steps.tag.outputs.tag }}
-          provenance: false
-          sbom: true
 
       - name: Build de revision (y push en main)
         env:
@@ -140,12 +126,11 @@ jobs:
           {
             echo "### portfolio"
             echo ""
-            echo "- Imagen: \`ghcr.io/bysalcedo/portfolio:${TAG}\`"
             echo "- Revision (borradores visibles): \`ghcr.io/bysalcedo/portfolio:${TAG}-preview\`"
             echo "- Publicada: \`${PUSHED}\`"
             echo ""
-            echo "Para desplegarla: PR en k3s-rancher cambiando el tag en"
-            echo "\`kubernetes/workloads/portfolio/portfolio.yaml\`."
+            echo "La web publica la despliega el job deploy (Cloudflare Workers). Para iam:"
+            echo "PR en k3s-rancher cambiando el tag en \`kubernetes/workloads/portfolio/portfolio.yaml\`."
           } >> "$GITHUB_STEP_SUMMARY"
 
   # Web publica: dist/ del build (el mismo que paso el saneado) a Cloudflare Workers.
