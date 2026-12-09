@@ -34,6 +34,7 @@ CI (`.github/workflows/ci.yml`) construye el sitio, lo sanea y comprueba enlaces
 `main`, el job `deploy` publica `dist/` en Cloudflare Workers (`wrangler.jsonc`), que sirve
 `bysalcedo.com`: assets estaticos con las cabeceras de `public/_headers`, y `worker/index.js` solo
 para `/served-by.json`. Rollback: `npx wrangler rollback`.
+`www.bysalcedo.com` es otro Worker (`www/`), que solo devuelve un 301 al apex.
 
 ## Imagen (revision iam)
 
