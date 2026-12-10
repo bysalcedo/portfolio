@@ -21,9 +21,11 @@ interface Props {
   modified?: Date;
   // Ruta de la imagen Open Graph; por defecto la generica.
   image?: string;
+  // Portada: la pagina se marca como ProfilePage de la persona (resultado de perfil en Google).
+  profile?: boolean;
 }
 
-const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png' } = Astro.props;
+const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png', profile = false } = Astro.props;
 const fullTitle = title ? `${title} · Daniel Salcedo` : t(lang, 'site.title');
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogLocale = { es: 'es_ES', en: 'en_US' } as const;
@@ -32,15 +34,42 @@ const r = routes[lang];
 // Cloudflare Web Analytics (sin cookies). A mano: la inyeccion automatica no metia nada en el HTML.
 // Solo en produccion: ni dev ni la instancia de revision (SHOW_DRAFTS) cuentan visitas.
 const analytics = import.meta.env.PROD && process.env.SHOW_DRAFTS !== '1';
+// Entidad de la web para los buscadores: quien es (Person), que sitio es (WebSite, da el nombre del
+// sitio en los resultados) y, en la portada, que la pagina es su perfil (ProfilePage). Solo datos que
+// ya estan publicados en la web (CV); un @id por nodo para que todas las paginas apunten al mismo.
 const person = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
   '@id': 'https://bysalcedo.com/#person',
   name: 'Daniel Salcedo',
-  jobTitle: lang === 'es' ? 'Ingeniero cloud' : 'Cloud engineer',
+  givenName: 'Daniel',
+  familyName: 'Salcedo',
+  jobTitle: lang === 'es' ? 'Ingeniero cloud y de plataforma' : 'Cloud and platform engineer',
+  description: t(lang, 'site.description'),
+  worksFor: { '@type': 'Organization', name: 'Minsait', parentOrganization: { '@type': 'Organization', name: 'Indra' } },
+  alumniOf: { '@type': 'EducationalOrganization', name: 'IES Alisal', address: { '@type': 'PostalAddress', addressLocality: 'Santander', addressCountry: 'ES' } },
+  knowsAbout: ['Cloud computing', 'Kubernetes', 'Terraform', 'Microsoft Azure', 'Amazon Web Services', 'Google Cloud', 'Oracle Cloud Infrastructure', 'GitOps', 'Argo CD', 'Platform engineering', 'Site reliability engineering'],
   address: { '@type': 'PostalAddress', addressRegion: 'Cantabria', addressCountry: 'ES' },
   url: 'https://bysalcedo.com/',
   sameAs: [contact.linkedin, contact.github],
+};
+const website = {
+  '@type': 'WebSite',
+  '@id': 'https://bysalcedo.com/#website',
+  name: 'Daniel Salcedo',
+  alternateName: ['bySalcedo', '/bySalcedo'],
+  url: 'https://bysalcedo.com/',
+  inLanguage: ['es', 'en'],
+  publisher: { '@id': person['@id'] },
+};
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    website,
+    ...(profile
+      ? [{ '@type': 'ProfilePage', '@id': `${canonical}#profile`, url: canonical.href, inLanguage: lang, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } }]
+      : []),
+  ],
 };
 ---
 <!doctype html>
@@ -78,7 +107,7 @@ const person = {
     <script is:inline src="/js/boot.js"></script>
     <script is:inline src="/js/site.js" defer></script>
     {analytics && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac8901303dea444aa34ebadfe2d928a4"}'></script>}
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
   </head>
   <body>

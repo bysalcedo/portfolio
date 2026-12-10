@@ -16,8 +16,8 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
     <div>
       <a class="mail" href={mail}>{contact.email}</a>
       <ul class="links">
-        <li><a href={contact.linkedin}>LinkedIn</a></li>
-        <li><a href={contact.github}>GitHub</a></li>
+        <li><a href={contact.linkedin} rel="me">LinkedIn</a></li>
+        <li><a href={contact.github} rel="me">GitHub</a></li>
         <li><a href={r.cv}>{t(lang, 'contact.cv')}</a></li>
         <li><span>{t(lang, 'contact.mode')}</span></li>
       </ul>
