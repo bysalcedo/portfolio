@@ -15,6 +15,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: Avisar a IndexNow de todas las URL del sitemap, no solo de las cambiadas
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -153,6 +158,10 @@ jobs:
           name: dist
           path: dist
 
+      # Para el aviso a IndexNow: el sitemap que habia antes de este deploy. Si falla, no se avisa.
+      - name: Sitemap publicado antes del deploy
+        run: curl -fsS --retry 2 -o "$RUNNER_TEMP/sitemap-prev.xml" https://bysalcedo.com/sitemap-0.xml || true
+
       - name: Deploy a Cloudflare Workers
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
         with:
@@ -169,3 +178,11 @@ jobs:
           accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.172.1"
           command: deploy --config www/wrangler.jsonc
+
+      # Bing y el resto de buscadores con IndexNow: URL nuevas o con lastmod cambiado (scripts/indexnow.mjs).
+      # Un fallo aqui no invalida un deploy que ya esta publicado.
+      - name: Aviso a IndexNow
+        continue-on-error: true
+        env:
+          INDEXNOW_ALL: ${{ inputs.indexnow_all && '1' || '' }}
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/sitemap-prev.xml" dist/sitemap-0.xml
