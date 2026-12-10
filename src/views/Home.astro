@@ -14,7 +14,7 @@ const s = ui[lang];
 const cases = await entries('cases', lang);
 const posts = await entries('blog', lang);
 ---
-<Base lang={lang} alt={routes[otherLang(lang)].home}>
+<Base lang={lang} alt={routes[otherLang(lang)].home} profile>
   <section class="hero" aria-labelledby="hero-title">
     <Emblem class="hero-emblem" />
     <div class="wrap hero-grid">
