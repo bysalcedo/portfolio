@@ -1,9 +1,9 @@
 // Avisa a IndexNow (Bing, Yandex, Seznam, Naver; Google no lo usa) de las URL nuevas o con lastmod
-// distinto entre el sitemap publicado antes del deploy y el de dist/. Lo llama el job deploy de CI,
+// distinto entre el sitemap del ultimo deploy avisado (cache de Actions) y el de dist/. Lo llama el job deploy de CI,
 // despues de publicar, para que la clave ya este servida en https://bysalcedo.com/<KEY>.txt.
 //
 // Uso: node scripts/indexnow.mjs <sitemap-anterior.xml> <sitemap-nuevo.xml>
-//   INDEXNOW_ALL=1 manda todas las URL del sitemap nuevo (alta inicial o tras un cambio de plantilla).
+//   INDEXNOW_ALL=1 manda todas las URL del sitemap nuevo (p. ej. tras un cambio de plantilla).
 //
 // La clave no es secreta: el protocolo exige publicarla. Cambiarla = otro fichero en public/ y aqui.
 import { existsSync, readFileSync } from 'node:fs';
@@ -39,12 +39,8 @@ if (!next.size) {
   process.exit(1);
 }
 const all = process.env.INDEXNOW_ALL === '1';
-// Sin sitemap anterior (fallo al descargarlo) no se manda nada: mejor perder un aviso que mandar
-// las 48 en cada deploy. Para forzarlo, INDEXNOW_ALL=1.
-if (!all && !prev.size) {
-  console.log('sin sitemap anterior: no se avisa (INDEXNOW_ALL=1 para mandar todo)');
-  process.exit(0);
-}
+// Sin sitemap anterior (primer deploy o cache de Actions caducada, 7 dias sin uso) todas cuentan como
+// nuevas: mejor reenviar 48 URL que perder el aviso de una entrada nueva.
 const urls = [...next].filter(([loc, mod]) => all || prev.get(loc) !== mod).map(([loc]) => loc);
 
 if (!urls.length) {

@@ -158,9 +158,14 @@ jobs:
           name: dist
           path: dist
 
-      # Para el aviso a IndexNow: el sitemap que habia antes de este deploy. Si falla, no se avisa.
-      - name: Sitemap publicado antes del deploy
-        run: curl -fsS --retry 2 -o "$RUNNER_TEMP/sitemap-prev.xml" https://bysalcedo.com/sitemap-0.xml || true
+      # Para el aviso a IndexNow: el sitemap del ultimo deploy avisado, de la cache de Actions. No se
+      # descarga de bysalcedo.com porque Cloudflare da 403 a los runners de GitHub (IP de datacenter).
+      - name: Sitemap del deploy anterior
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow/sitemap-prev.xml
+          key: indexnow-sitemap-${{ github.run_id }}
+          restore-keys: indexnow-sitemap-
 
       - name: Deploy a Cloudflare Workers
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
@@ -182,7 +187,20 @@ jobs:
       # Bing y el resto de buscadores con IndexNow: URL nuevas o con lastmod cambiado (scripts/indexnow.mjs).
       # Un fallo aqui no invalida un deploy que ya esta publicado.
       - name: Aviso a IndexNow
+        id: indexnow
         continue-on-error: true
         env:
           INDEXNOW_ALL: ${{ inputs.indexnow_all && '1' || '' }}
-        run: node scripts/indexnow.mjs "$RUNNER_TEMP/sitemap-prev.xml" dist/sitemap-0.xml
+        run: node scripts/indexnow.mjs .indexnow/sitemap-prev.xml dist/sitemap-0.xml
+
+      # Solo si el aviso salio bien: si fallo, el siguiente deploy vuelve a mandar esas URL.
+      - name: Preparar sitemap para la cache
+        if: steps.indexnow.outcome == 'success'
+        run: mkdir -p .indexnow && cp dist/sitemap-0.xml .indexnow/sitemap-prev.xml
+
+      - name: Guardar sitemap avisado
+        if: steps.indexnow.outcome == 'success'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow/sitemap-prev.xml
+          key: indexnow-sitemap-${{ github.run_id }}
