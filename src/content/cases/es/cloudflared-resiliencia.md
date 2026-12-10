@@ -2,7 +2,7 @@
 title: El túnel del que depende todo el acceso remoto
 description: Con Zero Trust, todo el acceso desde fuera pasa por cloudflared. Tres réplicas, una liveness que no se suicida en un corte de WAN, sin límite de CPU y su configuración en Terraform.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Plataforma
 order: 20
 stack: [Cloudflare Tunnel, Kubernetes, PodDisruptionBudget, Prometheus, Terraform]

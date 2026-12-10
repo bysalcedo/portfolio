@@ -2,7 +2,7 @@
 title: A cloud bastion with no secrets on disk
 description: A remote operations environment on Oracle Cloud that survives a cluster outage, with every secret in memory and a manual unlock from my phone after each boot.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Platform
 order: 16
 stack: [Oracle Cloud, Ansible, WireGuard, Proton Pass, systemd, Kubernetes RBAC, Gatus]

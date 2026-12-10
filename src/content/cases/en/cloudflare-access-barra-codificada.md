@@ -2,7 +2,7 @@
 title: The encoded slash that bypassed Cloudflare Access
 description: An outside-in audit found the IdP admin console reachable with a %2F. Closed in two independent layers the same day.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Security
 order: 7
 stack: [Cloudflare WAF, Cloudflare Access, Traefik, Authentik, Loki]

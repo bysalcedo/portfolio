@@ -2,7 +2,7 @@
 title: El bucle que triplicó etcd en 22 horas
 description: Un parche menor de RKE2 dejó dos Jobs relanzándose cada 4 segundos. Lo destapó una alerta de fragmentación, no una de errores. Arreglo, alerta nueva e issue upstream.
 date: 2026-12-07
-draft: true
+draft: false
 kind: Incidente
 order: 19
 stack: [RKE2, Helm 4, etcd, Prometheus, Ansible]

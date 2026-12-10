@@ -2,7 +2,7 @@
 title: Auditar mi propia web como si fuera de otro
 description: Caja negra contra el edge y caja blanca del repo. La web estaba bien; lo flojo estaba alrededor. Diecisiete hallazgos, casi todos cerrados el mismo día.
 date: 2026-12-08
-draft: true
+draft: false
 kind: Seguridad
 order: 13
 stack: [Astro, GitHub Rulesets, Secret Scanning, Dependabot, nginx, Cloudflare]

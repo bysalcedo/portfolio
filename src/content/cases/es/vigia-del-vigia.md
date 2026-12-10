@@ -2,7 +2,7 @@
 title: Quién vigila al vigía
 description: Un Worker con Cron Trigger que vigila el monitor externo, y siete avisos de Cloudflare por correo que no dependen de nada que esté en casa.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Observabilidad
 order: 11
 stack: [Cloudflare Workers, Cron Triggers, Workers KV, Cloudflare Notifications, Gatus]

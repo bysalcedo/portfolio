@@ -2,7 +2,7 @@
 title: Closing home to the internet without losing access
 description: From dozens of published services to two. Everything else only from devices enrolled in Cloudflare One, with per-user policy and a minimum OS version.
 date: 2026-12-04
-draft: true
+draft: false
 kind: Identity and network
 order: 9
 stack: [Cloudflare One, WARP, Gateway, Cloudflare Tunnel, Terraform, Authentik]

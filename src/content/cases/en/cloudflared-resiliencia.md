@@ -2,7 +2,7 @@
 title: The tunnel all remote access depends on
 description: With Zero Trust, all remote access goes through cloudflared. Three replicas, a liveness probe that does not kill itself during a WAN outage, no CPU limit and its configuration in Terraform.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Platform
 order: 20
 stack: [Cloudflare Tunnel, Kubernetes, PodDisruptionBudget, Prometheus, Terraform]

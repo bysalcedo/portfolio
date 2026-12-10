@@ -2,7 +2,7 @@
 title: Un bastión en la nube sin secretos en disco
 description: Un entorno de operación remoto en Oracle Cloud que sobrevive a la caída del cluster, con todos los secretos en memoria y un desbloqueo manual desde el móvil tras cada arranque.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Plataforma
 order: 16
 stack: [Oracle Cloud, Ansible, WireGuard, Proton Pass, systemd, Kubernetes RBAC, Gatus]

@@ -2,7 +2,7 @@
 title: Moving the website to the edge without a single error
 description: From a container on a VM to Cloudflare Workers Static Assets in one day and four phases, with a curl loop watching the cutover. Zero errors.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Platform
 order: 10
 stack: [Cloudflare Workers, Static Assets, Astro, GitHub Actions, Wrangler]

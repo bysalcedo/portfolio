@@ -2,7 +2,7 @@
 title: Cerrar casa a internet sin perder el acceso
 description: De decenas de servicios publicados a dos. El resto, solo desde dispositivos inscritos en Cloudflare One, con política por usuario y versión mínima de sistema.
 date: 2026-12-04
-draft: true
+draft: false
 kind: Identidad y red
 order: 9
 stack: [Cloudflare One, WARP, Gateway, Cloudflare Tunnel, Terraform, Authentik]

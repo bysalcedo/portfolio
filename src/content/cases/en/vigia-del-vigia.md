@@ -2,7 +2,7 @@
 title: Who watches the watcher
 description: A Worker with a Cron Trigger that monitors the external monitor, and seven Cloudflare email alerts that depend on nothing running at home.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Observability
 order: 11
 stack: [Cloudflare Workers, Cron Triggers, Workers KV, Cloudflare Notifications, Gatus]

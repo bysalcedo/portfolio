@@ -2,7 +2,7 @@
 title: SEO técnico para una web de 48 páginas
 description: Imagen social propia por entrada generada en el build, hreflang entre slugs distintos, fechas de modificación y un favicon que Google aceptara.
 date: 2026-12-08
-draft: true
+draft: false
 kind: SEO
 order: 14
 stack: [Astro, satori, "@astrojs/sitemap", JSON-LD, Google Search Console, Bing Webmaster Tools]

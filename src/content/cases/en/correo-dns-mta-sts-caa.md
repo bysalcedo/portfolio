@@ -2,7 +2,7 @@
 title: DNS and email hygiene in an afternoon
 description: MTA-STS served by a Worker, TLS-RPT reports, CAA and fourteen orphaned records deleted one by one after checking nothing used them.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Security
 order: 12
 stack: [Cloudflare DNS, Cloudflare Workers, MTA-STS, TLS-RPT, DMARC, CAA, cert-manager]

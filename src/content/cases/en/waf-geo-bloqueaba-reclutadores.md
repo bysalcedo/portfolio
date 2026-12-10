@@ -2,7 +2,7 @@
 title: The WAF that blocked the people who wanted to read me
 description: The geo rule protecting home left LinkedIn without a preview, Googlebot with a 403 and my own monitor locked out. Exceptions by host and identity, not by country.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Security
 order: 15
 stack: [Cloudflare WAF, Verified Bots, Cloudflare Access, Google Search Console]

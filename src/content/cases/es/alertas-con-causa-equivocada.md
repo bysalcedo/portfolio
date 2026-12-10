@@ -2,7 +2,7 @@
 title: Alertas que acertaban en el qué y fallaban en el porqué
 description: Una prueba de restauración que decía "0 bytes libres" con 2,2 TB libres, y un agente de logs que releía todo tras cada reinicio. Dos alertas correctas con un diagnóstico falso.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Observabilidad
 order: 21
 stack: [Grafana Alloy, Loki, Velero, Kubernetes CronJobs, Prometheus]

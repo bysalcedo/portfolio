@@ -2,7 +2,7 @@
 title: Technical SEO for a 48-page website
 description: A social image per post generated at build time, hreflang across different slugs, modification dates and a favicon Google would accept.
 date: 2026-12-08
-draft: true
+draft: false
 kind: SEO
 order: 14
 stack: [Astro, satori, "@astrojs/sitemap", JSON-LD, Google Search Console, Bing Webmaster Tools]

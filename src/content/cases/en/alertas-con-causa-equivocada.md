@@ -2,7 +2,7 @@
 title: Alerts that got the what right and the why wrong
 description: A restore test reporting "0 bytes free" with 2.2 TB free, and a log agent that re-read everything after each restart. Two correct alerts with a false diagnosis.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Observability
 order: 21
 stack: [Grafana Alloy, Loki, Velero, Kubernetes CronJobs, Prometheus]

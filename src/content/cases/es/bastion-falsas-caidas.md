@@ -2,7 +2,7 @@
 title: Dos caídas que no eran caídas
 description: Transferencias colgadas con el ping en verde, y hosts que dejaban de responder por SSH justo después de un upgrade. Ni la red ni los hosts estaban rotos.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Redes
 order: 17
 stack: [WireGuard, UniFi IPS, OpenSSH, Terraform, Oracle Cloud]

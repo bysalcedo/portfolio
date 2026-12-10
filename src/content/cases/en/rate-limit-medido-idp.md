@@ -2,7 +2,7 @@
 title: A rate limit calibrated with data, not guesswork
 description: The single rate limiting rule of Cloudflare's free plan, placed in front of the IdP login with a threshold taken from seven days of logs.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Security
 order: 8
 stack: [Cloudflare WAF, Loki, Traefik, Authentik, CrowdSec]

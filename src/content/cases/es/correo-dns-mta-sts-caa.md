@@ -2,7 +2,7 @@
 title: Higiene de DNS y correo en una tarde
 description: MTA-STS servido por un Worker, informes TLS-RPT, CAA y catorce registros huérfanos borrados uno a uno tras comprobar que nada los usaba.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Seguridad
 order: 12
 stack: [Cloudflare DNS, Cloudflare Workers, MTA-STS, TLS-RPT, DMARC, CAA, cert-manager]

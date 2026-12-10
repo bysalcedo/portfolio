@@ -2,7 +2,7 @@
 title: Un rate limit calibrado con datos, no a ojo
 description: La única regla de rate limiting del plan gratuito de Cloudflare, puesta delante del login del IdP con un umbral sacado de siete días de logs.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Seguridad
 order: 8
 stack: [Cloudflare WAF, Loki, Traefik, Authentik, CrowdSec]

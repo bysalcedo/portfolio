@@ -2,7 +2,7 @@
 title: Two outages that were not outages
 description: Transfers hanging while ping stayed green, and hosts that stopped answering SSH right after an upgrade. Neither the network nor the hosts were broken.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Networking
 order: 17
 stack: [WireGuard, UniFi IPS, OpenSSH, Terraform, Oracle Cloud]

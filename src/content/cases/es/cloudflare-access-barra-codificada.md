@@ -2,7 +2,7 @@
 title: La barra codificada que se saltaba Cloudflare Access
 description: Una auditoría desde fuera encontró la consola de administración del IdP accesible con un %2F. Cerrado en dos capas independientes el mismo día.
 date: 2026-12-10
-draft: true
+draft: false
 kind: Seguridad
 order: 7
 stack: [Cloudflare WAF, Cloudflare Access, Traefik, Authentik, Loki]

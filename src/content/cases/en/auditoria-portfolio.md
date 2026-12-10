@@ -2,7 +2,7 @@
 title: Auditing my own website as if it were someone else's
 description: Black box against the edge and white box on the repo. The site was fine; the weak spots were around it. Seventeen findings, nearly all closed the same day.
 date: 2026-12-08
-draft: true
+draft: false
 kind: Security
 order: 13
 stack: [Astro, GitHub Rulesets, Secret Scanning, Dependabot, nginx, Cloudflare]

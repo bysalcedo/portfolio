@@ -2,7 +2,7 @@
 title: "Zero Trust en casa: cerré mi homelab a internet y ahora llego mejor"
 description: "Cómo pasé de publicar servicios con SSO delante a no publicar casi nada: Cloudflare One, WARP, hostname routes y políticas por identidad y dispositivo, a coste cero."
 date: 2026-12-10
-draft: true
+draft: false
 format: articulo
 stack: [Cloudflare One, WARP, Gateway, Cloudflare Tunnel, Terraform, Authentik, Traefik, Kubernetes]
 ---

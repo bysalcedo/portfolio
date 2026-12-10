@@ -2,7 +2,7 @@
 title: Mover la web al edge sin un solo error
 description: De un contenedor en una VM a Cloudflare Workers Static Assets en un día y cuatro fases, con un bucle de curl mirando el corte. Cero errores.
 date: 2026-12-09
-draft: true
+draft: false
 kind: Plataforma
 order: 10
 stack: [Cloudflare Workers, Static Assets, Astro, GitHub Actions, Wrangler]

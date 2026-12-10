@@ -2,7 +2,7 @@
 title: The loop that tripled etcd in 22 hours
 description: A minor RKE2 patch left two Jobs relaunching every 4 seconds. A fragmentation alert caught it, not an error alert. Fix, new alert and an upstream issue.
 date: 2026-12-07
-draft: true
+draft: false
 kind: Incident
 order: 19
 stack: [RKE2, Helm 4, etcd, Prometheus, Ansible]
