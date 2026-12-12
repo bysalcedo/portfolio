@@ -1,6 +1,6 @@
 ---
 title: El WAF que bloqueaba a quien quería leerme
-description: La regla geográfica que protegía casa dejaba a LinkedIn sin vista previa, a Googlebot con 403 y a mi propio monitor fuera. Excepciones por host y por identidad, no por país.
+description: La regla geográfica de casa dejaba a LinkedIn sin vista previa, a Googlebot con 403 y a mi monitor fuera. Excepciones por host e identidad, no por país.
 date: 2026-12-10
 draft: false
 kind: Seguridad

@@ -1,6 +1,6 @@
 ---
 title: El túnel del que depende todo el acceso remoto
-description: Con Zero Trust, todo el acceso desde fuera pasa por cloudflared. Tres réplicas, una liveness que no se suicida en un corte de WAN, sin límite de CPU y su configuración en Terraform.
+description: "Con Zero Trust, todo el acceso desde fuera pasa por cloudflared: tres réplicas, una liveness que aguanta un corte de WAN, sin límite de CPU y todo en Terraform."
 date: 2026-12-09
 draft: false
 kind: Plataforma

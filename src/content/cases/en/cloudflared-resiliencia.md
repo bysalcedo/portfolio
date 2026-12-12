@@ -1,6 +1,6 @@
 ---
 title: The tunnel all remote access depends on
-description: With Zero Trust, all remote access goes through cloudflared. Three replicas, a liveness probe that does not kill itself during a WAN outage, no CPU limit and its configuration in Terraform.
+description: "With Zero Trust, all remote access goes through cloudflared: three replicas, a liveness probe that survives a WAN outage, no CPU limit and all in Terraform."
 date: 2026-12-09
 draft: false
 kind: Platform

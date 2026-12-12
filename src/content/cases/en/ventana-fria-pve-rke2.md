@@ -1,6 +1,6 @@
 ---
 title: Updating the hypervisors in a cold maintenance window
-description: Three Proxmox hosts and six Kubernetes nodes updated in a single planned outage, with a custom playbook, a quorum-aware shutdown order and a boot that took longer than expected.
+description: Three Proxmox hosts and six Kubernetes nodes updated in one planned outage, with a custom playbook, a quorum-aware shutdown order and a slow boot.
 date: 2026-12-02
 draft: false
 kind: Operations

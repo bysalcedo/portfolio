@@ -26,7 +26,10 @@ interface Props {
 }
 
 const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png', profile = false } = Astro.props;
-const fullTitle = title ? `${title} · Daniel Salcedo` : t(lang, 'site.title');
+// Google corta el titulo hacia los 60 caracteres: si con el sufijo no cabe, va solo (el nombre del
+// sitio ya sale en el resultado por WebSite.name).
+const suffixed = title ? `${title} · Daniel Salcedo` : '';
+const fullTitle = !title ? t(lang, 'site.title') : suffixed.length <= 60 ? suffixed : title;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogLocale = { es: 'es_ES', en: 'en_US' } as const;
 const other = otherLang(lang);
