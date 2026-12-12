@@ -1,6 +1,6 @@
 ---
 title: Un bastión en la nube sin secretos en disco
-description: Un entorno de operación remoto en Oracle Cloud que sobrevive a la caída del cluster, con todos los secretos en memoria y un desbloqueo manual desde el móvil tras cada arranque.
+description: Un entorno de operación remoto en Oracle Cloud que sobrevive a la caída del cluster, con los secretos solo en memoria y desbloqueo desde el móvil al arrancar.
 date: 2026-12-09
 draft: false
 kind: Plataforma

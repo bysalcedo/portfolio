@@ -1,6 +1,6 @@
 ---
 title: Alertas que acertaban en el qué y fallaban en el porqué
-description: Una prueba de restauración que decía "0 bytes libres" con 2,2 TB libres, y un agente de logs que releía todo tras cada reinicio. Dos alertas correctas con un diagnóstico falso.
+description: Una restauración que decía "0 bytes libres" con 2,2 TB libres y un agente de logs que lo releía todo al reiniciar. Dos alertas correctas, mal diagnosticadas.
 date: 2026-12-10
 draft: false
 kind: Observabilidad

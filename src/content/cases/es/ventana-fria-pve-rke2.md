@@ -1,6 +1,6 @@
 ---
 title: Actualizar los hipervisores en una ventana en frío
-description: Tres hosts Proxmox y seis nodos Kubernetes actualizados en un solo corte planificado, con playbook propio, orden de apagado por quórum y un arranque que tardó más de lo previsto.
+description: Tres hosts Proxmox y seis nodos Kubernetes actualizados en un solo corte planificado, con playbook propio, apagado ordenado por quórum y un arranque lento.
 date: 2026-12-02
 draft: false
 kind: Operaciones

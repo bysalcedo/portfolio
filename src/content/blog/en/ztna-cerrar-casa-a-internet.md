@@ -1,6 +1,6 @@
 ---
-title: "Zero Trust at home: I closed my homelab to the internet and now I get in more easily"
-description: "How I went from publishing services with SSO in front to publishing almost nothing: Cloudflare One, WARP, hostname routes and identity and device policies, at zero cost."
+title: "Zero Trust at home: closing my homelab to the internet"
+description: "From publishing services behind SSO to publishing almost nothing: Cloudflare One, WARP, hostname routes and identity and device policies, at zero cost."
 date: 2026-12-10
 draft: false
 format: articulo
