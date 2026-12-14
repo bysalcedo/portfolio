@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const mail = `mailto:${contact.email}`;
 ---
-<Base lang={lang} title={t(lang, 'privacy.title')} description={t(lang, 'privacy.description')} alt={routes[otherLang(lang)].privacy}>
+<Base lang={lang} title={t(lang, 'privacy.title')} description={t(lang, 'privacy.description')} alt={routes[otherLang(lang)].privacy} crumbs={[{ name: t(lang, 'privacy.title'), path: routes[lang].privacy }]}>
   <div class="page wrap">
     <header class="page-head">
       <h1 class="display">{t(lang, 'privacy.title')}</h1>

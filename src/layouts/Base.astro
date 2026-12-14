@@ -23,9 +23,11 @@ interface Props {
   image?: string;
   // Portada: la pagina se marca como ProfilePage de la persona (resultado de perfil en Google).
   profile?: boolean;
+  // Ruta de migas tras la portada (BreadcrumbList en el JSON-LD); la ultima es esta pagina.
+  crumbs?: { name: string; path: string }[];
 }
 
-const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png', profile = false } = Astro.props;
+const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png', profile = false, crumbs = [] } = Astro.props;
 // Google corta el titulo hacia los 60 caracteres: si con el sufijo no cabe, va solo (el nombre del
 // sitio ya sale en el resultado por WebSite.name).
 const suffixed = title ? `${title} · Daniel Salcedo` : '';
@@ -72,6 +74,18 @@ const graph = {
     website,
     ...(profile
       ? [{ '@type': 'ProfilePage', '@id': `${canonical}#profile`, url: canonical.href, inLanguage: lang, isPartOf: { '@id': website['@id'] }, mainEntity: { '@id': person['@id'] } }]
+      : []),
+    ...(crumbs.length && !noindex
+      ? [{
+          '@type': 'BreadcrumbList',
+          '@id': `${canonical}#breadcrumb`,
+          itemListElement: [{ name: t(lang, 'nav.home'), path: r.home }, ...crumbs].map((c, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: c.name,
+            item: new URL(c.path, Astro.site).href,
+          })),
+        }]
       : []),
   ],
 };

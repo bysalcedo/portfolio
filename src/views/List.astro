@@ -10,7 +10,7 @@ const { lang, kind } = Astro.props;
 const cases = kind === 'cases' ? await entries('cases', lang) : [];
 const posts = kind === 'blog' ? await entries('blog', lang) : [];
 ---
-<Base lang={lang} section={kind} title={t(lang, `${kind}.title`)} description={t(lang, `${kind}.intro`)} alt={routes[otherLang(lang)][kind]}>
+<Base lang={lang} section={kind} title={t(lang, `${kind}.metaTitle`)} description={t(lang, `${kind}.intro`)} alt={routes[otherLang(lang)][kind]} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }]}>
   <div class="page wrap">
     <header class="page-head">
       <p class="section-num" aria-hidden="true">{kind === 'cases' ? '02' : '03'}</p>
