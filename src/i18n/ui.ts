@@ -18,6 +18,7 @@ export const ui = {
     'site.description':
       'Ingeniero cloud y de plataforma en Cantabria. Diseño y opero Ebro, un cluster Kubernetes de seis nodos: GitOps, backups probados, observabilidad y casos reales.',
     'nav.cases': 'Casos',
+    'nav.home': 'Inicio',
     'nav.blog': 'Blog',
     'nav.cv': 'CV',
     'nav.contact': 'Contacto',
@@ -63,9 +64,11 @@ export const ui = {
     ],
 
     'cases.title': 'Casos de estudio',
+    'cases.metaTitle': 'Casos de estudio de cloud y Kubernetes',
     'cases.intro': 'Problemas reales, la decisión que tomé y lo que se puede medir del resultado.',
     'cases.all': 'Todos los casos',
     'blog.title': 'Blog',
+    'blog.metaTitle': 'Blog de ingeniería cloud y postmortems',
     'blog.intro': 'Artículos sobre lo que voy construyendo y postmortems de lo que se rompe: qué pasó, por qué y qué cambió después.',
     'blog.postmortem': 'Postmortem',
     'blog.articulo': 'Artículo',
@@ -90,6 +93,7 @@ export const ui = {
     'close.source': 'Código',
 
     'cv.title': 'Curriculum',
+    'cv.metaTitle': 'Curriculum de ingeniero cloud',
     'cv.description':
       'CV de Daniel Salcedo Rodríguez, ingeniero cloud y de plataforma: Technical Lead y arquitecto cloud en Minsait (Indra), landing zones en Azure, AWS, GCP y OCI.',
     'cv.now': 'Ahora',
@@ -119,6 +123,7 @@ export const ui = {
     'site.description':
       'Cloud and platform engineer in Cantabria, Spain. I design and run Ebro, a six-node Kubernetes cluster: GitOps, tested backups, observability, case studies.',
     'nav.cases': 'Case studies',
+    'nav.home': 'Home',
     'nav.blog': 'Blog',
     'nav.cv': 'Resume',
     'nav.contact': 'Contact',
@@ -164,9 +169,11 @@ export const ui = {
     ],
 
     'cases.title': 'Case studies',
+    'cases.metaTitle': 'Cloud and Kubernetes case studies',
     'cases.intro': 'Real problems, the decision I made and what can be measured from the outcome.',
     'cases.all': 'All case studies',
     'blog.title': 'Engineering blog',
+    'blog.metaTitle': 'Cloud engineering blog and postmortems',
     'blog.intro': 'Articles about what I build and postmortems of what breaks: what happened, why, and what changed afterwards.',
     'blog.postmortem': 'Postmortem',
     'blog.articulo': 'Article',
@@ -191,6 +198,7 @@ export const ui = {
     'close.source': 'Source',
 
     'cv.title': 'Resume',
+    'cv.metaTitle': 'Cloud engineer resume',
     'cv.description':
       'Resume of Daniel Salcedo Rodríguez, cloud and platform engineer: Technical Lead and Cloud Architect at Minsait (Indra), landing zones on Azure, AWS, GCP, OCI.',
     'cv.now': 'Now',

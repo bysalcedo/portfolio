@@ -37,7 +37,7 @@ const schema = {
   keywords: stack.join(', '),
 };
 ---
-<Base lang={lang} section={kind} title={title} description={description} alt={alt} type="article" canonicalPath={canonicalPath} schema={schema} published={date} modified={updated} image={image}>
+<Base lang={lang} section={kind} title={title} description={description} alt={alt} type="article" canonicalPath={canonicalPath} schema={schema} published={date} modified={updated} image={image} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }, { name: title, path: canonicalPath ?? Astro.url.pathname }]}>
   <article class="page wrap" lang={entry.lang}>
     <header class="page-head">
       <p class="eyebrow" data-reveal>{label}</p>
