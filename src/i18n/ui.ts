@@ -113,7 +113,7 @@ export const ui = {
 
 
     'privacy.title': 'Privacidad y aviso legal',
-    'privacy.description': 'Qué datos trata bysalcedo.com: sin cookies ni formularios, solo registros del servidor y estadísticas agregadas de Cloudflare. Titular, derechos y condiciones.',
+    'privacy.description': 'Qué datos trata bysalcedo.com y cómo ejercer tus derechos. Sin cookies, formularios ni scripts de analítica. Registros del servidor y condiciones de uso.',
     'privacy.lead': 'Sin cookies, sin formularios y sin seguimiento entre webs. Aquí está el detalle.',
 
     '404.title': 'Esta página no existe',
@@ -218,7 +218,7 @@ export const ui = {
 
 
     'privacy.title': 'Privacy and legal notice',
-    'privacy.description': 'What data bysalcedo.com processes: no cookies or forms, only server logs and aggregate Cloudflare statistics. Owner, your rights and terms of use.',
+    'privacy.description': 'What data bysalcedo.com processes and how to exercise your rights. No cookies, forms or analytics scripts. Server logs and terms of use.',
     'privacy.lead': 'No cookies, no forms and no cross-site tracking. Here are the details.',
 
     '404.title': 'This page does not exist',
