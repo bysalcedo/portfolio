@@ -10,6 +10,7 @@ export const contact = {
   email: 'hola@alias.bysalcedo.com',
   linkedin: 'https://www.linkedin.com/in/salcedodani/',
   github: 'https://github.com/bysalcedo',
+  devto: 'https://dev.to/bysalcedo',
 };
 
 export const ui = {
