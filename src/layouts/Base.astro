@@ -36,9 +36,6 @@ const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogLocale = { es: 'es_ES', en: 'en_US' } as const;
 const other = otherLang(lang);
 const r = routes[lang];
-// Cloudflare Web Analytics (sin cookies). A mano: la inyeccion automatica no metia nada en el HTML.
-// Solo en produccion: ni dev ni la instancia de revision (SHOW_DRAFTS) cuentan visitas.
-const analytics = import.meta.env.PROD && process.env.SHOW_DRAFTS !== '1';
 // Entidad de la web para los buscadores: quien es (Person), que sitio es (WebSite, da el nombre del
 // sitio en los resultados) y, en la portada, que la pagina es su perfil (ProfilePage). Solo datos que
 // ya estan publicados en la web (CV); un @id por nodo para que todas las paginas apunten al mismo.
@@ -124,7 +121,6 @@ const graph = {
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline src="/js/boot.js"></script>
     <script is:inline src="/js/site.js" defer></script>
-    {analytics && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac8901303dea444aa34ebadfe2d928a4"}'></script>}
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
   </head>
