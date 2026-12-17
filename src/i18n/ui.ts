@@ -10,13 +10,14 @@ export const contact = {
   email: 'hola@alias.bysalcedo.com',
   linkedin: 'https://www.linkedin.com/in/salcedodani/',
   github: 'https://github.com/bysalcedo',
+  devto: 'https://dev.to/bysalcedo',
 };
 
 export const ui = {
   es: {
-    'site.title': 'Daniel Salcedo, ingeniero cloud',
+    'site.title': 'Daniel Salcedo Rodríguez | Arquitecto multicloud',
     'site.description':
-      'Ingeniero cloud y de plataforma en Cantabria. Diseño y opero Ebro, un cluster Kubernetes de seis nodos: GitOps, backups probados, observabilidad y casos reales.',
+      'Desde Cantabria lidero un equipo multicloud en Minsait. En Ebro, mi laboratorio de Kubernetes, documento pruebas de recuperación y alta disponibilidad.',
     'nav.cases': 'Casos',
     'nav.home': 'Inicio',
     'nav.blog': 'Blog',
@@ -24,9 +25,9 @@ export const ui = {
     'nav.contact': 'Contacto',
     'skip': 'Saltar al contenido',
 
-    'hero.eyebrow': 'Ingeniero cloud y de plataforma · Cantabria',
+    'hero.eyebrow': 'Technical Lead y arquitecto multicloud · Cantabria',
     'hero.h1': 'Daniel Salcedo',
-    'hero.sentence': 'Diseño landing zones en Azure, AWS, Google Cloud y OCI. En casa opero Ebro, un cluster Kubernetes que sigue en pie cuando falla una máquina.',
+    'hero.sentence': 'Dirijo un equipo de cuatro ingenieros en Minsait y diseño plataformas multicloud. En Ebro, mi laboratorio de Kubernetes, pruebo cómo recuperar datos y mantener el servicio cuando falla un nodo.',
     'hero.action': 'Ver los casos',
     'hero.cv': 'CV',
 
@@ -41,7 +42,7 @@ export const ui = {
     'now.items': [
       { k: 'En el homelab', v: 'Cerrando lo que salió de la auditoría de noviembre. Lo más interesante: una latencia de escritura síncrona en el NAS siete veces peor que en septiembre, que ninguna alerta había visto.' },
       { k: 'En esta web', v: 'Escribiendo un postmortem por cada cosa que se rompe, en español y en inglés.' },
-      { k: 'Busco', v: 'Un equipo cloud o de plataforma, en remoto o híbrido, donde la fiabilidad se mida y no se suponga.' },
+      { k: 'Busco', v: 'Me interesan los equipos de plataforma y SRE. Prefiero trabajar en modalidad híbrida en Cantabria o el norte de España.' },
       { k: 'Fuera del teclado', v: 'Las motos. Cantabria tiene carreteras de montaña que lo ponen muy fácil.' },
     ],
 
@@ -76,16 +77,16 @@ export const ui = {
 
     'about.title': 'Sobre mí',
     'about.text': [
-      'Vivo en Cantabria y trabajo como Technical Lead en el departamento Multicloud de Minsait. En casa opero Ebro como si fuera producción, porque para quien lo usa lo es: fotos, documentos, domótica y automatización de toda la familia.',
-      'Todo está en git y lo despliega ArgoCD; cada aplicación entra con SSO en el mismo cambio que la publica; los backups se restauran solos cada semana y cada incidente acaba en un postmortem escrito.',
-      'Me gusta medir antes de opinar, dejar las cosas mejor documentadas de como las encontré y trabajar con IA como herramienta, con límites claros. Busco un equipo cloud o de plataforma, en remoto o híbrido.',
+      'Vivo en Cantabria. En Minsait diseño landing zones en Azure, AWS, Google Cloud y OCI. Con Terraform y pipelines de CI/CD conecto cada entorno con la red, la monitorización y las copias de seguridad corporativas.',
+      'En casa, mi familia usa Ebro para las fotos, los documentos y la domótica. Por eso no me basta con saber que una copia terminó bien: cada semana compruebo que puedo restaurarla.',
+      'Despliego Ebro con Argo CD desde Git e incluyo el inicio de sesión único en cada aplicación desde el primer despliegue. Cuando algo falla, escribo un postmortem con las mediciones y lo que cambié.',
     ],
 
     'contact.heading': 'Contacto',
-    'contact.mode': 'Remoto o híbrido',
+    'contact.mode': 'Preferencia: híbrido en el norte de España',
     'contact.cv': 'CV',
     'contact.greeting': 'Hablamos',
-    'contact.intro': 'Si buscas a alguien así para tu equipo, escríbeme.',
+    'contact.intro': 'Si tu equipo trabaja en plataformas cloud o SRE, cuéntame qué problema queréis resolver.',
     'contact.mailSubject': 'Hola Daniel',
 
     'close.served.fallback': 'Web estática servida desde el edge de Cloudflare; la tarjeta en vivo la contesta Ebro, desde Cantabria.',
@@ -93,9 +94,9 @@ export const ui = {
     'close.source': 'Código',
 
     'cv.title': 'Curriculum',
-    'cv.metaTitle': 'Curriculum de ingeniero cloud',
+    'cv.metaTitle': 'CV de arquitecto multicloud',
     'cv.description':
-      'CV de Daniel Salcedo Rodríguez, ingeniero cloud y de plataforma: Technical Lead y arquitecto cloud en Minsait (Indra), landing zones en Azure, AWS, GCP y OCI.',
+      'CV de Daniel Salcedo Rodríguez. Technical Lead en Minsait: equipo de cuatro ingenieros, landing zones en AWS, Azure, Google Cloud y OCI con Terraform.',
     'cv.now': 'Ahora',
     'cv.home': 'En casa',
     'cv.cases': 'Ver los casos de estudio',
@@ -119,21 +120,21 @@ export const ui = {
     '404.back': 'Volver al inicio',
   },
   en: {
-    'site.title': 'Daniel Salcedo, cloud engineer',
+    'site.title': 'Daniel Salcedo Rodríguez | Multicloud Architect',
     'site.description':
-      'Cloud and platform engineer in Cantabria, Spain. I design and run Ebro, a six-node Kubernetes cluster: GitOps, tested backups, observability, case studies.',
+      'Based in Cantabria, Spain, I lead a multicloud team at Minsait. In Ebro, my Kubernetes lab, I document recovery and high availability tests.',
     'nav.cases': 'Case studies',
     'nav.home': 'Home',
     'nav.blog': 'Blog',
-    'nav.cv': 'Resume',
+    'nav.cv': 'CV',
     'nav.contact': 'Contact',
     'skip': 'Skip to content',
 
-    'hero.eyebrow': 'Cloud and platform engineer · Cantabria, Spain',
+    'hero.eyebrow': 'Technical Lead and Multicloud Architect · Cantabria, Spain',
     'hero.h1': 'Daniel Salcedo',
-    'hero.sentence': 'I design landing zones on Azure, AWS, Google Cloud and OCI. At home I run Ebro, a Kubernetes cluster that stays up when a machine fails.',
+    'hero.sentence': 'I lead a team of four engineers at Minsait and design multicloud platforms. In Ebro, my personal Kubernetes lab, I test how to recover data and keep services running when a node fails.',
     'hero.action': 'See the case studies',
-    'hero.cv': 'Resume',
+    'hero.cv': 'CV',
 
     'hero.hello': 'Hi, I am',
     'term.title': 'ebro · live',
@@ -146,7 +147,7 @@ export const ui = {
     'now.items': [
       { k: 'In the homelab', v: 'Closing what came out of the November audit. The most interesting one: synchronous write latency on the NAS seven times worse than in September, which no alert had caught.' },
       { k: 'On this site', v: 'Writing a postmortem for everything that breaks, in Spanish and in English.' },
-      { k: 'Looking for', v: 'A cloud or platform team, remote or hybrid, where reliability is measured, not assumed.' },
+      { k: 'Looking for', v: 'I’m interested in platform engineering and SRE teams. I prefer hybrid work in Cantabria or elsewhere in northern Spain.' },
       { k: 'Away from the keyboard', v: 'Motorcycles. Cantabria has mountain roads that make it very easy.' },
     ],
 
@@ -181,26 +182,26 @@ export const ui = {
 
     'about.title': 'About',
     'about.text': [
-      'I live in Cantabria, Spain, and work as Technical Lead in the Multicloud department at Minsait. At home I run Ebro as if it were production, because for the people who use it, it is: the whole family’s photos, documents, home automation and workflows.',
-      'Everything lives in git and ArgoCD deploys it; every app ships with SSO in the same change that publishes it; backups restore themselves every week and every incident ends in a written postmortem.',
-      'I like to measure before I argue, to leave things better documented than I found them and to use AI as a tool with clear limits. I am looking for a cloud or platform team, remote or hybrid.',
+      'I live in Cantabria, Spain. At Minsait I design landing zones on Azure, AWS, Google Cloud and OCI. I use Terraform and CI/CD pipelines to connect each environment to corporate networking, monitoring and backup services.',
+      'At home, my family relies on Ebro for photos, documents and home automation. That’s why I don’t stop at a successful backup: every week I check that I can restore it.',
+      'I deploy Ebro from Git with Argo CD. Every app has single sign-on from its first deployment. When something breaks, I write a postmortem covering what I measured and what I changed.',
     ],
 
     'contact.heading': 'Contact',
-    'contact.mode': 'Remote or hybrid',
-    'contact.cv': 'Resume',
+    'contact.mode': 'Preferred: hybrid in northern Spain',
+    'contact.cv': 'CV',
     'contact.greeting': 'Let’s talk',
-    'contact.intro': 'If you are looking for someone like this for your team, write to me.',
+    'contact.intro': 'If you work on a cloud platform or SRE team, tell me about the problem you’re trying to solve.',
     'contact.mailSubject': 'Hello Daniel',
 
     'close.served.fallback': 'Static site served from the Cloudflare edge; the live card is answered by Ebro, from Cantabria.',
     'close.served': 'This page was served by {pod} on {node}.',
     'close.source': 'Source',
 
-    'cv.title': 'Resume',
-    'cv.metaTitle': 'Cloud engineer resume',
+    'cv.title': 'CV',
+    'cv.metaTitle': 'Multicloud Architect resume',
     'cv.description':
-      'Resume of Daniel Salcedo Rodríguez, cloud and platform engineer: Technical Lead and Cloud Architect at Minsait (Indra), landing zones on Azure, AWS, GCP, OCI.',
+      'Daniel Salcedo Rodríguez’s resume. I lead four engineers at Minsait and build landing zones on AWS, Azure, Google Cloud and OCI with Terraform.',
     'cv.now': 'Now',
     'cv.home': 'At home',
     'cv.cases': 'See the case studies',

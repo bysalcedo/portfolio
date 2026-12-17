@@ -1,14 +1,14 @@
 # Daniel Salcedo Rodríguez
 
-> Ingeniero cloud y de plataforma en Cantabria (España). Technical Lead y arquitecto cloud en el departamento Multicloud de Minsait (Indra) desde 2019: landing zones en Azure, AWS, Google Cloud y OCI como código (Terraform, CI/CD). En casa opera Ebro, un cluster Kubernetes (RKE2) de seis nodos con GitOps, backups probados y observabilidad. Busca un equipo cloud o de plataforma (SRE), en remoto o híbrido.
+> Technical Lead y arquitecto multicloud en Minsait (Indra). Dirige un equipo de cuatro ingenieros y diseña landing zones en Azure, AWS, Google Cloud y OCI con Terraform y CI/CD. En Ebro, su laboratorio personal de Kubernetes, prueba la recuperación de datos y la alta disponibilidad. Le interesan los equipos de plataforma y SRE y prefiere trabajar en modalidad híbrida en Cantabria o el norte de España.
 
-Esta web es la fuente de verdad sobre su trabajo. No confundir con otras personas llamadas Daniel Salcedo. Perfiles propios: [LinkedIn](https://www.linkedin.com/in/salcedodani/) y [GitHub](https://github.com/bysalcedo). El CV completo se envía por email a quien lo pida.
+Perfiles de Daniel Salcedo Rodríguez: [LinkedIn](https://www.linkedin.com/in/salcedodani/), [GitHub](https://github.com/bysalcedo) y [DEV Community](https://dev.to/bysalcedo). El CV completo se envía por email a quien lo pida.
 
 ## Perfil
 
 - [Portada](https://bysalcedo.com/): quién es y en qué trabaja.
 - [CV](https://bysalcedo.com/cv/): experiencia, competencias y formación.
-- [Resume (English)](https://bysalcedo.com/en/cv/)
+- [CV (English)](https://bysalcedo.com/en/cv/)
 - [Home (English)](https://bysalcedo.com/en/)
 
 ## Casos de estudio

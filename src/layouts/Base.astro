@@ -30,7 +30,8 @@ interface Props {
 const { lang, title, description = t(lang, 'site.description'), alt = null, section, type = 'website', canonicalPath, schema, noindex = false, published, modified, image = '/og.png', profile = false, crumbs = [] } = Astro.props;
 // Google corta el titulo hacia los 60 caracteres: si con el sufijo no cabe, va solo (el nombre del
 // sitio ya sale en el resultado por WebSite.name).
-const suffixed = title ? `${title} · Daniel Salcedo` : '';
+const fullName = 'Daniel Salcedo Rodríguez';
+const suffixed = title ? `${title} · ${section === 'cv' ? fullName : 'Daniel Salcedo'}` : '';
 const fullTitle = !title ? t(lang, 'site.title') : suffixed.length <= 60 ? suffixed : title;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const ogLocale = { es: 'es_ES', en: 'en_US' } as const;
@@ -48,15 +49,15 @@ const person = {
   name: 'Daniel Salcedo',
   givenName: 'Daniel',
   familyName: 'Salcedo Rodríguez',
-  alternateName: 'Daniel Salcedo Rodríguez',
-  jobTitle: lang === 'es' ? 'Ingeniero cloud y de plataforma' : 'Cloud and platform engineer',
+  alternateName: fullName,
+  jobTitle: lang === 'es' ? 'Technical Lead y arquitecto multicloud' : 'Technical Lead and Multicloud Architect',
   description: t(lang, 'site.description'),
   worksFor: { '@type': 'Organization', name: 'Minsait', parentOrganization: { '@type': 'Organization', name: 'Indra' } },
   alumniOf: { '@type': 'EducationalOrganization', name: 'IES Alisal', address: { '@type': 'PostalAddress', addressLocality: 'Santander', addressCountry: 'ES' } },
   knowsAbout: ['Cloud computing', 'Kubernetes', 'Terraform', 'Microsoft Azure', 'Amazon Web Services', 'Google Cloud', 'Oracle Cloud Infrastructure', 'GitOps', 'Argo CD', 'Platform engineering', 'Site reliability engineering'],
   address: { '@type': 'PostalAddress', addressRegion: 'Cantabria', addressCountry: 'ES' },
   url: 'https://bysalcedo.com/',
-  sameAs: [contact.linkedin, contact.github],
+  sameAs: [contact.linkedin, contact.github, contact.devto],
 };
 const website = {
   '@type': 'WebSite',
