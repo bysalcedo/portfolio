@@ -8,7 +8,7 @@ Perfiles de Daniel Salcedo Rodríguez: [LinkedIn](https://www.linkedin.com/in/sa
 
 - [Portada](https://bysalcedo.com/): quién es y en qué trabaja.
 - [CV](https://bysalcedo.com/cv/): experiencia, competencias y formación.
-- [Resume (English)](https://bysalcedo.com/en/cv/)
+- [CV (English)](https://bysalcedo.com/en/cv/)
 - [Home (English)](https://bysalcedo.com/en/)
 
 ## Casos de estudio

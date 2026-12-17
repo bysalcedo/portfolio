@@ -134,7 +134,7 @@ export const ui = {
     'hero.h1': 'Daniel Salcedo',
     'hero.sentence': 'I lead a team of four engineers at Minsait and design multicloud platforms. In Ebro, my personal Kubernetes lab, I test how to recover data and keep services running when a node fails.',
     'hero.action': 'See the case studies',
-    'hero.cv': 'Resume',
+    'hero.cv': 'CV',
 
     'hero.hello': 'Hi, I am',
     'term.title': 'ebro · live',
@@ -189,7 +189,7 @@ export const ui = {
 
     'contact.heading': 'Contact',
     'contact.mode': 'Preferred: hybrid in northern Spain',
-    'contact.cv': 'Resume',
+    'contact.cv': 'CV',
     'contact.greeting': 'Let’s talk',
     'contact.intro': 'If you work on a cloud platform or SRE team, tell me about the problem you’re trying to solve.',
     'contact.mailSubject': 'Hello Daniel',
@@ -198,7 +198,7 @@ export const ui = {
     'close.served': 'This page was served by {pod} on {node}.',
     'close.source': 'Source',
 
-    'cv.title': 'Resume',
+    'cv.title': 'CV',
     'cv.metaTitle': 'Multicloud Architect resume',
     'cv.description':
       'Daniel Salcedo Rodríguez’s resume. I lead four engineers at Minsait and build landing zones on AWS, Azure, Google Cloud and OCI with Terraform.',
