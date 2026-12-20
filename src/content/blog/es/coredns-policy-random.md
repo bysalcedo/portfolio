@@ -21,6 +21,8 @@ salía por internet y volvía por el túnel, donde la autorización no cuadraba.
 
 Con tres upstreams y uno solo correcto, fallaba aproximadamente dos de cada tres veces.
 
+![CoreDNS con policy random entre tres resolvers: solo el router de casa tiene los registros internos; los dos públicos dan una IP pública o nada](../img/es/coredns-policy-random.png)
+
 ## Arreglo
 
 Un bloque propio para la zona interna, con orden secuencial:

@@ -39,6 +39,8 @@ La diferencia con una VPN clásica también importa. Una VPN mete el dispositivo
 vez dentro, llega a todo. ZTNA da acceso *a aplicaciones concretas*, por hostname, y la
 pertenencia a la red no da ningún privilegio.
 
+![Un dispositivo inscrito pasa por identidad, dispositivo, autorización y Traefik con SSO para llegar a una aplicación; para cualquier otro, el nombre privado no resuelve](../img/es/ztna-cerrar-casa-a-internet.png)
+
 ## La arquitectura
 
 Todo con el plan gratuito de Cloudflare One. Coste: 0 euros.

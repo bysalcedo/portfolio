@@ -24,6 +24,8 @@ Ten parallel downloads to a laptop on the network, watching the router's CPU per
 
 With QoS, one core sat at 96 % handling interrupts and the other three were nearly idle.
 
+![With QoS: 175 to 200 Mbps and 300 to 1000 ms of ping. Without QoS: 645 to 662 Mbps and about 30 ms](../img/en/qos-router-techo.png)
+
 ## Cause
 
 Any QoS rule, whether a priority or a limit, makes the router set up a hierarchical queue on the

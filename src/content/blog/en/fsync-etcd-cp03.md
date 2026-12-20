@@ -47,6 +47,8 @@ disk idle paid that exit cost.
 
 I disabled it live and persistently with a kernel parameter on the NAS.
 
+![Timeline of an isolated fsync: with APST on it pays about 9 ms to wake the disk, with APST off it writes straight away](../img/en/fsync-etcd-cp03.png)
+
 ## Result
 
 - etcd fsync p99: from ~27 ms after the move to **~4 ms**.

@@ -32,6 +32,8 @@ tcpdump -i <interfaz> -nn -e -vv -c 3 "ether dst 01:80:c2:00:00:00"
 Las BPDU decían lo esperado: el switch de core con prioridad 4096 como root y el de cómputo
 con 8192 como respaldo.
 
+![Tras fijar en 4096 la prioridad del switch de core, los puertos bloqueados cambiaron y las BPDU lo muestran como root, pero el campo root_switch de la API no cambió](../img/es/stp-root-switch.png)
+
 ## Lecciones
 
 - **Un campo de una API es una afirmación, no una medida.** Antes de abrir un hallazgo alto,

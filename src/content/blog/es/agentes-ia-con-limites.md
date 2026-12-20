@@ -31,6 +31,8 @@ semanal del firewall.
 
 El flujo típico es auditor, decisión en la conversación y operador con la acción concreta.
 
+![Del diagnóstico al cambio: auditor, decisión de una persona, operador, pull request y ArgoCD. El auditor solo tiene permisos de lectura](../img/es/agentes-ia-con-limites.png)
+
 ## Todo cambio es una pull request
 
 El cluster lo sincroniza ArgoCD desde git, así que un cambio "en vivo" se revierte solo. Los

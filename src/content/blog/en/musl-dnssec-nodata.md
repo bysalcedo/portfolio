@@ -26,6 +26,8 @@ Three pieces, each correct on its own:
 
 In a Debian pod everything worked; in an Alpine pod, `github.com` died on the first attempt.
 
+![The first candidate returns NODATA: glibc tries the next name and resolves github.com, musl stops searching and returns an error](../img/en/musl-dnssec-nodata.png)
+
 ## Fix
 
 A dedicated `resolv.conf` for kubelet, without `search`, using RKE2's native option

@@ -31,6 +31,8 @@ tcpdump -i <interface> -nn -e -vv -c 3 "ether dst 01:80:c2:00:00:00"
 The BPDUs said what was expected: the core switch with priority 4096 as root and the compute
 switch with 8192 as backup.
 
+![After setting the core switch priority to 4096 the blocked ports moved and the BPDUs show it as root, but the API root_switch field did not change](../img/en/stp-root-switch.png)
+
 ## Lessons
 
 - **An API field is a claim, not a measurement.** Before opening a high severity finding, look

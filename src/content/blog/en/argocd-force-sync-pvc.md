@@ -29,6 +29,8 @@ manifest declares it. The manifest in git did not have it, the live object did, 
 to "remove" it, failed because the field is immutable, and the forced sync resolved the conflict
 by deleting the PVC.
 
+![Flow of the same failed patch: a normal sync fails and alerts with the PVC untouched, a forced sync deletes the PVC and recreates it with an empty volume](../img/en/argocd-force-sync-pvc.png)
+
 ## Fix
 
 - The automation stopped sending `syncStrategy`: a normal sync fails and alerts instead of
