@@ -21,6 +21,8 @@ the internet and came back through the tunnel, where the authorization no longer
 
 With three upstreams and only one correct, it failed roughly two times out of three.
 
+![CoreDNS with policy random across three resolvers: only the home router has the internal records, the two public ones return a public IP or no answer](../img/en/coredns-policy-random.png)
+
 ## Fix
 
 A dedicated block for the internal zone, with sequential order:

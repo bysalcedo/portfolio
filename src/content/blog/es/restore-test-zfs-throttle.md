@@ -41,6 +41,8 @@ Mover el destino de la prueba a otro pool del NAS, de discos grandes y sin nada 
 latencia. Resultado: 15 de 15 restauraciones correctas, ningún `fsync` lento en etcd y
 transacciones de menos de 400 MB que se escriben en menos de tres segundos.
 
+![Antes, el volumen de etcd y los datos restaurados compartían pool y cola de escritura; después, cada uno tiene su pool](../img/es/restore-test-zfs-throttle.png)
+
 ## Lecciones
 
 - En ZFS, "otro dataset" no aísla del rendimiento. Para aislar, otro pool.

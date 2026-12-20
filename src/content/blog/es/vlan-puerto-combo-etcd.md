@@ -29,6 +29,8 @@ acceso: VLAN nativa y bloqueo de todas las etiquetadas.
 En funcionamiento normal esa configuración no molestaba. Al arrancar, el switch aplicó la del
 puerto 10 al PHY compartido, y el enlace del 9 se quedó con ella.
 
+![Dos switches unidos por el puerto 9: el puerto combo 10, sin uso, comparte su PHY, y tras el arranque el enlace solo lleva la VLAN nativa y los control planes quedan separados](../img/es/vlan-puerto-combo-etcd.png)
+
 ## Arreglo
 
 Poner el puerto 10 igual que el 9: troncal, todas las VLAN. En cuanto se aplicó, la VLAN de

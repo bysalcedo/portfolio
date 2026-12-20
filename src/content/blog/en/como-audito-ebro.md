@@ -63,6 +63,8 @@ A finding ends in one of three ways, and all three are written down:
   policy cut it by mistake, ArgoCD could not even apply the revert.
 - **Parked**, with a reason. Parked items are not proposed again in every session.
 
+![The life of a finding: a live check, evidence, and one of three outcomes: fixed, accepted risk or parked](../img/en/como-audito-ebro.png)
+
 Open items live as tasks in a task manager, not in the report. The report is a snapshot of one
 day; the tasks are what remains to be done.
 

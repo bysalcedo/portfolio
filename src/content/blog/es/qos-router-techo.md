@@ -24,6 +24,8 @@ Diez descargas en paralelo hacia un portátil de la red, mirando la CPU del rout
 
 Con QoS, un núcleo estaba al 96 % atendiendo interrupciones y los otros tres casi parados.
 
+![Con QoS: de 175 a 200 Mbps y de 300 a 1000 ms de ping. Sin QoS: de 645 a 662 Mbps y unos 30 ms](../img/es/qos-router-techo.png)
+
 ## Causa
 
 Cualquier regla de QoS, sea de prioridad o de límite, hace que el router monte una cola

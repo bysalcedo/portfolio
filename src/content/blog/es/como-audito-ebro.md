@@ -64,6 +64,8 @@ Un hallazgo termina de tres maneras, y las tres quedan escritas:
   queda abierta: si una política la cortara por error, ArgoCD no podría ni aplicar el revert.
 - **Aparcado**, con un motivo. Lo aparcado no se vuelve a proponer en cada sesión.
 
+![La vida de un hallazgo: comprobación en vivo, evidencia y uno de tres finales: arreglado, riesgo aceptado o aparcado](../img/es/como-audito-ebro.png)
+
 Lo abierto vive como tareas en un gestor de tareas, no en el informe. El informe es la foto de un
 día; las tareas son lo que queda por hacer.
 

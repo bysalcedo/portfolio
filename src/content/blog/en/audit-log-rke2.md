@@ -36,6 +36,8 @@ node with the slowest etcd. The new one, where the first matching rule wins:
 Result: from about 1.2 GB a day per control plane to between 18 and 47 MB, with 30 days of
 history.
 
+![Audit log per day and control plane: about 1.2 GB with the old policy, 18 to 47 MB with the new one. History goes from about 8 hours to 30 days](../img/en/audit-log-rke2.png)
+
 ## Making sure it does not happen again
 
 - The policy and the key now live in the Ansible role, in git.

@@ -36,6 +36,8 @@ disco del nodo con el etcd más lento. La nueva, donde gana la primera regla que
 
 Resultado: de unos 1,2 GB al día por control plane a entre 18 y 47 MB, con 30 días de historia.
 
+![Log de auditoría al día por control plane: unos 1,2 GB con la política antigua y de 18 a 47 MB con la nueva. La historia pasa de unas 8 horas a 30 días](../img/es/audit-log-rke2.png)
+
 ## Que no vuelva a pasar
 
 - La política y la clave están ahora en el rol de Ansible, en git.

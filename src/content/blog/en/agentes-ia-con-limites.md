@@ -32,6 +32,8 @@ audit.
 The typical flow is auditor, then a decision in the conversation, then an operator with the
 concrete action.
 
+![Flow from diagnosis to change: auditor, decision by a person, operator, pull request and ArgoCD. The auditor has read-only permissions](../img/en/agentes-ia-con-limites.png)
+
 ## Every change is a pull request
 
 ArgoCD syncs the cluster from git, so a "live" change reverts itself. Agents work like anyone

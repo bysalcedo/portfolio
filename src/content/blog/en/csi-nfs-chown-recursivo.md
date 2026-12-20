@@ -26,6 +26,8 @@ Force-deleting the pod does not shorten anything: kubelet finishes the old pod's
 change before mounting the volume for the new one. In the kubelet log it shows up as a mount
 timeout.
 
+![With fsGroupPolicy File, kubelet changes the owner of about 579,000 entries over NFS before Loki starts, 45 minutes later; with None it starts right after the mount](../img/en/csi-nfs-chown-recursivo.png)
+
 ## Fix
 
 `fsGroupPolicy: None` on the `CSIDriver`, matching how the old plugin behaved. In Kubernetes 1.37

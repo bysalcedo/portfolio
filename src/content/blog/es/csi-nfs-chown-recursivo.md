@@ -25,6 +25,8 @@ NFS contra el NAS.
 Forzar el borrado del pod no acorta nada: kubelet termina el cambio de permisos del pod viejo
 antes de montar el volumen al nuevo. En el log de kubelet se ve como un timeout de montaje.
 
+![Con fsGroupPolicy File, kubelet cambia el dueño de unas 579.000 entradas por NFS antes de que Loki arranque, 45 minutos después; con None arranca tras el montaje](../img/es/csi-nfs-chown-recursivo.png)
+
 ## Arreglo
 
 `fsGroupPolicy: None` en el `CSIDriver`, igual que se comportaba el plugin antiguo. En

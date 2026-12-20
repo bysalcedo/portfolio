@@ -48,6 +48,8 @@ unos 9 ms. Cada commit que llegaba con el disco en reposo pagaba esa salida.
 
 Lo desactivé en caliente y de forma persistente con un parámetro del kernel del NAS.
 
+![Línea de tiempo de un fsync suelto: con APST activado paga unos 9 ms por despertar el disco; con APST desactivado escribe al momento](../img/es/fsync-etcd-cp03.png)
+
 ## Resultado
 
 - p99 de fsync de etcd: de ~27 ms tras la mudanza a **~4 ms**.

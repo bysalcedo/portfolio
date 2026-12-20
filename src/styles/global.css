@@ -169,7 +169,7 @@ p { text-wrap: pretty; }
 .entry-aside dd { color: var(--soft); }
 .entry-aside .result-box { padding: 1.25rem; background: var(--field); border-left: 2px solid var(--accent); color: var(--ink); font-size: var(--step-body); line-height: 1.45; }
 @media (max-width: 60rem) {
-  .entry-grid { grid-template-columns: 1fr; }
+  .entry-grid { grid-template-columns: minmax(0, 1fr); }
   .entry-aside { position: static; order: -1; }
 }
 .prose { overflow-wrap: anywhere; }
@@ -186,6 +186,9 @@ p { text-wrap: pretty; }
 @media (max-width: 40rem) { .prose table { display: block; overflow-x: auto; } .prose th, .prose td { min-width: 7rem; } }
 .prose th, .prose td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .prose thead th { font-family: var(--font-code); font-weight: 500; color: var(--accent); }
+/* Diagramas: en movil se desplazan en horizontal, como las tablas, para que el texto se lea. */
+.prose img { height: auto; border: 1px solid var(--line); }
+@media (max-width: 40rem) { .prose p:has(> img) { overflow-x: auto; } .prose p > img { max-width: none; width: 44rem; } }
 .prose blockquote { padding: 1rem 1.25rem; background: var(--field); border-left: 2px solid var(--accent); }
 .back { display: inline-block; margin-top: 4rem; }
 

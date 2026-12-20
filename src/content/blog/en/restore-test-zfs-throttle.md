@@ -41,6 +41,8 @@ Move the test's target to another pool on the NAS, made of large disks with noth
 latency-sensitive on it. Result: 15 out of 15 successful restores, no slow `fsync` in etcd, and
 transaction groups under 400 MB written in less than three seconds.
 
+![Before, the etcd volume and the restored data shared one pool and one write queue; after, each one has its own pool](../img/en/restore-test-zfs-throttle.png)
+
 ## Lessons
 
 - In ZFS, "another dataset" does not isolate performance. To isolate, use another pool.

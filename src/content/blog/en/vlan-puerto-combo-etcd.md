@@ -29,6 +29,8 @@ VLAN and all tagged VLANs blocked.
 In normal operation that configuration did no harm. On boot, the switch applied port 10's
 configuration to the shared PHY, and port 9's link ended up with it.
 
+![Two switches linked by port 9: the idle combo port 10 shares its PHY, so after the boot the link only carries the native VLAN and the control planes are split](../img/en/vlan-puerto-combo-etcd.png)
+
 ## Fix
 
 Configure port 10 exactly like port 9: trunk, all VLANs. As soon as it was applied, the server

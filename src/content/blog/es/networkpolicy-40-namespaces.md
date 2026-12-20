@@ -42,6 +42,8 @@ primario y por último CoreDNS, solo.
 Para probar, nunca un pod en `default` (que ya tenía default-deny), sino un namespace temporal sin
 políticas, que se borra al terminar.
 
+![Orden del despliegue: aplicaciones por tandas, DNS secundario de casa, DNS primario y, por último, CoreDNS solo con reglas de entrada](../img/es/networkpolicy-40-namespaces.png)
+
 ## Detalles que costaron
 
 - Las sondas de kubelet no necesitan regla: llegan desde el propio nodo.

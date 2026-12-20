@@ -41,6 +41,8 @@ and finally CoreDNS, on its own.
 For testing, never a pod in `default` (which already had default-deny), but a temporary namespace
 with no policies, deleted when done.
 
+![Rollout order: applications in batches, secondary home DNS, primary home DNS and finally CoreDNS with ingress rules only](../img/en/networkpolicy-40-namespaces.png)
+
 ## Details that took effort
 
 - Kubelet probes need no rule: they come from the node itself.
