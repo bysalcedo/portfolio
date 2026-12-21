@@ -1,46 +1,61 @@
 # bysalcedo.com
 
-Portfolio de Daniel Salcedo, ingeniero cloud. Astro estatico, bilingue (es por defecto, en en `/en/`),
-servido por nginx desde el cluster Ebro (y despues desde una VM de Oracle Cloud) detras de Cloudflare Tunnel.
+Web personal de Daniel Salcedo, ingeniero cloud: CV, casos de estudio y postmortems del homelab Ebro.
+Astro estático y bilingüe (español por defecto, inglés en `/en/`), servido por Cloudflare Workers en
+[bysalcedo.com](https://bysalcedo.com/).
 
 ## Desarrollo
+
+Node 24 (`.nvmrc`).
 
 ```bash
 npm ci
 npm run dev                     # los borradores (draft: true) se ven en dev
+npm run check                   # tipos y plantillas de Astro
 SHOW_DRAFTS=1 npm run build     # build local con borradores, para revisarlos
 npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZE_DENYLIST (src, public y dist)
 ```
 
 ## Contenido
 
-| Que | Donde |
+| Qué | Dónde |
 |---|---|
 | CV resumido (el completo no se publica) | `src/data/cv.{es,en}.yaml` |
 | Casos de estudio | `src/content/cases/{es,en}/*.md` |
 | Postmortems | `src/content/blog/{es,en}/*.md` |
+| Diagramas de los postmortems, uno por idioma | `src/content/blog/img/{es,en}/<slug>.png` |
+| Portadas y diagramas para dev.to | `public/img/devto/` |
 | Textos de la interfaz | `src/i18n/ui.ts` |
-| Privacidad y aviso legal (fecha al final; revisarla si cambia el hosting o la analitica) | `src/views/Privacy.astro` |
+| Privacidad y aviso legal (fecha al final; revisarla si cambia el hosting o la analítica) | `src/views/Privacy.astro` |
 
-Una entrada solo se publica con `draft: false`. Si falta la version inglesa, `/en/` sirve la espanola
+Una entrada solo se publica con `draft: false`. Si falta la versión inglesa, `/en/` sirve la española
 marcada como `ES`.
 
-Sin fotos: el diseno es solo tipografia (Archivo Black para titulares, monoespaciada para etiquetas)
-sobre la paleta de /bySalcedo. `public/og.png` se genera a mano con el mismo estilo que el hero.
+El diseño es tipográfico, sin fotos: Archivo Black para titulares y monoespaciada para etiquetas, sobre
+la paleta de /bySalcedo. Las únicas imágenes son los diagramas de los postmortems. La imagen Open Graph
+de cada entrada se genera en el build (`src/lib/og.ts`); `public/og.png`, la general, se hace a mano con
+el mismo estilo que el hero.
 
 ## Despliegue
 
-CI (`.github/workflows/ci.yml`) construye el sitio, lo sanea y comprueba enlaces. En cada push a
-`main`, el job `deploy` publica `dist/` en Cloudflare Workers (`wrangler.jsonc`), que sirve
-`bysalcedo.com`: assets estaticos con las cabeceras de `public/_headers`, y `worker/index.js` solo
-para `/served-by.json`. Rollback: `npx wrangler rollback`.
-`www.bysalcedo.com` es otro Worker (`www/`), que solo devuelve un 301 al apex.
+`main` solo admite cambios por PR, con el check `build` en verde. CI (`.github/workflows/ci.yml`)
+construye el sitio, lo sanea, comprueba los enlaces internos y prueba la imagen de revisión.
 
-## Imagen (revision iam)
+En cada push a `main`, el job `deploy`:
 
-CI publica tambien `ghcr.io/bysalcedo/portfolio:<sha8>-preview` (amd64, con borradores) para la
-instancia de revision del cluster, detras de Authentik. El tag desplegado no lo toca CI: se sube con
-un PR en k3s-rancher.
+1. Publica `dist/` en Cloudflare Workers (`wrangler.jsonc`): assets estáticos con las cabeceras de
+   `public/_headers`, y `worker/index.js` solo para `/served-by.json`.
+2. Publica el Worker de `www.bysalcedo.com` (`www/`), que solo devuelve un 301 al apex.
+3. Avisa a IndexNow de las URL nuevas o modificadas (`scripts/indexnow.mjs`). Para reenviarlas todas,
+   lanzar el workflow a mano con `indexnow_all`.
 
-nginx (`nginx/`) pone las cabeceras de seguridad y responde `/served-by.json` con el pod y el nodo
-(`NODE_NAME`) que sirven la visita, y `/healthz`.
+Rollback: `npx wrangler rollback`.
+
+## Imagen de revisión
+
+CI publica también `ghcr.io/bysalcedo/portfolio:<sha8>-preview` (amd64, con borradores) para la
+instancia de revisión del clúster Ebro, detrás de Authentik. CI no toca el tag desplegado: se sube con
+un PR en `k3s-rancher`.
+
+En esa imagen, nginx (`nginx/`) pone las cabeceras de seguridad y responde `/healthz` y
+`/served-by.json`, este último con el pod y el nodo (`NODE_NAME`) que sirven la visita.
