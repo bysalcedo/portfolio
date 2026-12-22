@@ -1,5 +1,5 @@
 ---
-title: "P-384 en todo el homelab: migrar certificados cuando la IA encuentra grietas"
+title: "P-384 en el homelab: migrar certificados cuando la IA encuentra grietas"
 description: "Por qué cambié las claves TLS de casa a ECDSA P-384, qué se sabe de la IA contra RSA y las curvas elípticas, y qué aprendí migrando 46 certificados."
 date: 2026-12-22
 draft: true
@@ -11,8 +11,8 @@ El 5 de diciembre, Anthropic y OpenAI publicaron un comunicado conjunto poco hab
 modelos sin publicar, sus investigadores habían encontrado, por separado, debilidades matemáticas en
 parte de la criptografía que protege internet. No dijeron en cuál, ni cómo.
 
-Diecisiete días después, 46 de los 47 certificados TLS de mi homelab usan claves ECDSA P-384. Este
-artículo cuenta por qué lo hice, cómo ordené el trabajo, qué falló y qué sigue sin resolver. También
+Diecisiete días después, 46 certificados TLS de mi homelab usan claves ECDSA P-384. Este artículo
+cuenta por qué lo hice, cómo ordené el trabajo, qué se complicó y qué límites tiene la solución. También
 aclara un malentendido muy repetido estas semanas: **lo que los avisos señalan primero no es RSA,
 son las curvas elípticas de 256 bits**.
 
@@ -166,8 +166,8 @@ volver a bloquearla y reemitir lo que firma.
 
 **Lo que solo se lee al arrancar.** El servicio que sincroniza los dos servidores DNS carga la CA una
 vez, al iniciar. El nginx de las páginas de error hace lo mismo con su certificado. En los dos, el
-Secret estaba actualizado y el proceso seguía con el anterior. Hoy se arregla con un reinicio; en la
-próxima renovación volverá a pasar, así que hace falta recarga automática.
+Secret estaba actualizado y el proceso seguía con el anterior. Un reinicio lo resuelve, y
+el paso quedó escrito en el plan.
 
 **La huella del huevo y la gallina.** El cliente de Cloudflare One sabe que está en casa porque compara
 la huella del certificado por defecto del proxy. Cambiar la clave cambia la huella, y no se conoce
@@ -194,28 +194,25 @@ delante, y entonces sí.
 del proxy mostraron que varios temores no aplicaban: la placa de voz no usaba el host que me
 preocupaba, el certificado web del DNS no era el del DNS cifrado, y una de las teles no era cliente.
 
-## Qué resuelve y qué no
+## Qué resuelve y hasta dónde llega
 
 **Resuelve:**
 
 - No queda ninguna clave P-256 en uso en la CA interna ni en la detección de red.
-- 46 de 47 certificados usan una clave admitida por CNSA 1.0, y los públicos llevan toda la cadena en
-  P-384.
+- 46 certificados usan una clave admitida por CNSA 1.0, y los públicos entre ellos llevan toda la
+  cadena en P-384.
 - El algoritmo es una decisión escrita en git. Un control en CI rechaza cualquier certificado que no la
   declare, y las excepciones figuran en una lista con nombre.
 - El próximo cambio, que llegará, ya tiene inventario, orden y pruebas.
 
-**No resuelve:**
+**Queda fuera de su alcance:**
 
 - **No protege el tráfico ya capturado.** Un certificado autentica; no cifra la sesión. Contra quien
   graba hoy para descifrar mañana protege el intercambio de claves. Al medirlo, mi proxy ya negocia
-  X25519MLKEM768, el híbrido poscuántico, con los clientes que lo admiten. Con el resto sigue aceptando
-  X25519 a secas, y retirarlo exige volver a mirar cliente por cliente.
+  X25519MLKEM768, el híbrido poscuántico, con los clientes que lo admiten.
 - **No es poscuántico.** Frente a un ordenador cuántico capaz, P-384 cae igual que RSA.
 - **No cubre lo que no es TLS.** WireGuard usa Curve25519 por diseño, y las claves SSH son otro
   inventario.
-- **Falta un host.** La domótica sigue en RSA hasta ver a uno de los móviles de casa funcionar contra
-  P-384. La regla vale también cuando solo queda uno.
 
 ## Lo que aprendí
 

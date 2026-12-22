@@ -1,5 +1,5 @@
 ---
-title: "P-384 across the homelab: migrating certificates when AI finds cracks"
+title: "P-384 in the homelab: migrating certificates when AI finds cracks"
 description: "Why I moved my home TLS keys to ECDSA P-384, what is known about AI against RSA and elliptic curves, and what I learned migrating 46 certificates."
 date: 2026-12-22
 draft: true
@@ -11,8 +11,8 @@ On December 5, Anthropic and OpenAI published an unusual joint statement: while 
 models, their researchers had separately found mathematical weaknesses in some of the cryptography that
 protects the internet. They did not say which, or how.
 
-Seventeen days later, 46 of the 47 TLS certificates in my homelab use ECDSA P-384 keys. This article
-covers why I did it, how I ordered the work, what went wrong and what is still unsolved. It also clears
+Seventeen days later, 46 TLS certificates in my homelab use ECDSA P-384 keys. This article covers why I
+did it, how I ordered the work, what got complicated and where the solution's limits are. It also clears
 up a misunderstanding I kept running into these past weeks: **the first thing the advisories point at is
 not RSA, it is 256-bit elliptic curves**.
 
@@ -165,8 +165,8 @@ it signs.
 
 **Things that are only read at startup.** The service that syncs the two DNS servers loads the CA once,
 when it starts. The nginx behind the error pages does the same with its certificate. In both, the Secret
-was up to date and the process kept using the old one. Today a restart fixes it; at the next renewal it
-will happen again, so it needs automatic reloading.
+was up to date and the process kept using the old one. A restart fixes it, and
+the step is now written into the plan.
 
 **The chicken-and-egg fingerprint.** The Cloudflare One client knows it is at home because it compares
 the fingerprint of the proxy's default certificate. Changing the key changes the fingerprint, and it is
@@ -193,29 +193,26 @@ then it was.
 that several fears did not apply: the voice board did not use the host I was worried about, the DNS web
 certificate was not the encrypted DNS one, and one of the TVs was not a client.
 
-## What it solves and what it does not
+## What it solves and how far it goes
 
 **It solves:**
 
 - No P-256 key is left in use in the internal CA or in network detection.
-- 46 of 47 certificates use a key allowed by CNSA 1.0, and the public ones have their whole chain on
-  P-384.
+- 46 certificates use a key allowed by CNSA 1.0, and the public ones among them have their whole chain
+  on P-384.
 - The algorithm is a decision written in git. A CI check rejects any certificate that does not declare it,
   and exceptions live in a named list.
 - The next change, which will come, already has an inventory, an order and tests.
 
-**It does not solve:**
+**Outside its scope:**
 
 - **It does not protect traffic already captured.** A certificate authenticates; it does not encrypt the
   session. Against someone recording today to decrypt tomorrow, the protection is the key exchange. When I
   measured it, my proxy already negotiated X25519MLKEM768, the post-quantum hybrid, with clients that
-  support it. With the rest it still accepts plain X25519, and removing that means going client by client
-  again.
+  support it.
 - **It is not post-quantum.** Against a capable quantum computer, P-384 falls just like RSA.
 - **It does not cover what is not TLS.** WireGuard uses Curve25519 by design, and SSH keys are a separate
   inventory.
-- **One host is missing.** Home automation stays on RSA until I see one of the phones at home working
-  against P-384. The rule also holds when there is only one left.
 
 ## What I learned
 
