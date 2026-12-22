@@ -2,7 +2,7 @@
 title: "P-384 in the homelab: migrating certificates when AI finds cracks"
 description: "Why I moved my home TLS keys to ECDSA P-384, what is known about AI against RSA and elliptic curves, and what I learned migrating 46 certificates."
 date: 2026-12-22
-draft: true
+draft: false
 format: articulo
 stack: [cert-manager, Let's Encrypt, Traefik, Kubernetes, ArgoCD, Terraform, Cloudflare One, OpenSSL]
 ---
