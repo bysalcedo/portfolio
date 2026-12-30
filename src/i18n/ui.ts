@@ -11,6 +11,7 @@ export const contact = {
   linkedin: 'https://www.linkedin.com/in/salcedodani/',
   github: 'https://github.com/bysalcedo',
   devto: 'https://dev.to/bysalcedo',
+  x: 'https://x.com/bysalcedolab',
 };
 
 // Lo que busca: en "Ahora" (portada) y en /agentes/.
