@@ -74,7 +74,7 @@ p { text-wrap: pretty; }
 .display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; line-height: 0.98; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .section-head h2 { font-size: clamp(1.75rem, 1.1rem + 2.4vw, 3rem); margin-top: 0.6rem; }
-.section-head p { color: var(--soft); max-width: 46ch; }
+.section-head p:not(.section-num) { color: var(--soft); max-width: 46ch; }
 
 /* Numero de seccion: grande, en contorno de menta. */
 .section-num { font: 400 clamp(3rem, 2rem + 4vw, 5.5rem) / 0.9 var(--font-display); color: transparent; -webkit-text-stroke: 1.5px var(--accent); letter-spacing: -0.03em; margin-bottom: 0.5rem; }
@@ -86,11 +86,22 @@ p { text-wrap: pretty; }
 .term-bar span:first-child { background: var(--accent); }
 .term-bar b { margin-left: auto; font: 500 var(--step-small) var(--font-code); color: var(--soft); }
 .term pre { margin: 0; padding: 1.1rem 1.2rem 1.3rem; font: 0.9rem / 1.7 var(--font-code); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* En movil, un punto menos: el nombre del pod cabe en su linea y la tarjeta no crece al llegar. */
+@media (max-width: 40rem) { .term pre { font-size: 0.8rem; } }
 .term .p { color: var(--accent); }
 .term .v { color: var(--ink); }
 .term .c { color: var(--soft); }
 .term [data-live] { color: var(--accent); }
 .term .c [data-live] { font-weight: 700; }
+.term pre a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 0.2em; }
+/* Lo que falta por escribir ocupa ya su sitio: solo cambia la opacidad (no visibility, para que un
+   lector de pantalla lo lea desde el principio). Si site.js no llega a correr, sale a los 4 s. */
+.term .rest, .term.is-typing [data-step]:not(.is-on) { opacity: 0; }
+.term .typed { box-shadow: 0.55em 0 0 var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-typing]:not(.is-typing) [data-step] { animation: term-in 1ms 4s backwards; }
+  @keyframes term-in { from { opacity: 0; } }
+}
 .cursor { display: inline-block; width: 0.55em; height: 1.1em; vertical-align: -0.2em; background: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .cursor { animation: blink 1.1s steps(1) infinite; }
@@ -138,6 +149,7 @@ p { text-wrap: pretty; }
 /* Tarjetas de casos */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .card { position: relative; display: flex; flex-direction: column; gap: 0.75rem; padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--bg); text-decoration: none; min-height: 17rem; transition: background-color var(--t-hover) ease; }
+.card .kind-icon { width: 2.75rem; height: 2.75rem; color: var(--accent); margin: 0 0 0.25rem -0.4rem; }
 .card .meta { display: flex; justify-content: space-between; gap: 1rem; }
 .card h3 { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); line-height: 1.2; }
 .card p { color: var(--soft); font-size: var(--step-small); line-height: 1.55; }

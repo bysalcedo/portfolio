@@ -1,20 +1,33 @@
 ---
-import { t, type Lang } from '../i18n/ui';
+import { routes, t, type Lang } from '../i18n/ui';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  // Datos del build: casos publicados y slug del ultimo articulo.
+  cases: number;
+  latest: string;
+}
+const { lang, cases, latest } = Astro.props;
 const [before, after] = t(lang, 'term.comment').split('{ms}');
+const r = routes[lang];
+const dir = r.cases.split('/').filter(Boolean).pop();
 // La web puede servirse desde fuera de casa (Cloudflare Workers); la tarjeta siempre pregunta a Ebro.
 // Si el endpoint no contesta en 3 s, la tarjeta lo dice (public/js/site.js).
 const live = 'https://ebro.bysalcedo.com/served-by.json';
+// Cada data-step sale en orden y data-type se escribe letra a letra (site.js). El HTML ya lleva todo
+// el texto: sin JS o con movimiento reducido se ve entero, y el hueco no cambia mientras se escribe.
 ---
-<figure class="term" aria-label={t(lang, 'term.label')} data-live-src={live} data-live-offline={t(lang, 'term.offline')}>
+<figure class="term" aria-label={t(lang, 'term.label')} data-live-src={live} data-live-offline={t(lang, 'term.offline')} data-typing>
   <figcaption class="term-bar"><span></span><span></span><span></span><b>{t(lang, 'term.title')}</b></figcaption>
-  <pre><span class="p">$</span> curl -s ebro/served-by.json
-{"{"}
+  <pre><span data-step><span class="p">$</span> <span data-type>curl -s ebro/served-by.json</span></span>
+<span data-step>{"{"}
   "pod": "<span class="v" data-live="pod">…</span>",
   "node": "<span class="v" data-live="node">…</span>"
 {"}"}
-<span class="c" data-live="comment">{before}<span data-live="ms">…</span>{after}</span>
-<span class="p">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+<span class="c" data-live="comment">{before}<span data-live="ms">…</span>{after}</span></span>
+<span data-step><span class="p">$</span> <span data-type>ls {dir}/ | wc -l</span></span>
+<span data-step><a href={r.cases}>{cases}</a></span>
+<span data-step><span class="p">$</span> <span data-type>ls -t blog/ | head -1</span></span>
+<span data-step><a href={`${r.blog}${latest}/`}>{latest}.md</a></span>
+<span data-step><span class="p">$</span> <span class="cursor" aria-hidden="true"></span></span></pre>
 </figure>
