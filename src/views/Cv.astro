@@ -16,8 +16,16 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
       <p class="soft">{cv.location}</p>
     </header>
 
-    <h2>{t(lang, 'cv.now')}</h2>
-    <p>{cv.now}</p>
+    <h2>{t(lang, 'cv.path')}</h2>
+    <ol class="path">
+      {cv.jobs.map((j) => (
+        <li class={j.to ? undefined : 'is-now'}>
+          <p class="eyebrow nums">{j.from} - {j.to ?? t(lang, 'cv.today')}</p>
+          <h3>{j.role} <span>· {j.org}</span>{!j.to && <span class="tag">{t(lang, 'cv.current')}</span>}</h3>
+          <p>{j.text}</p>
+        </li>
+      ))}
+    </ol>
 
     <h2>{t(lang, 'cv.home')}</h2>
     <p>{cv.home}</p>
@@ -35,9 +43,6 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
       </dl>
     </section>
 
-    <h2>{t(lang, 'cv.before')}</h2>
-    <p>{cv.before}</p>
-
     <h2>{t(lang, 'cv.education')}</h2>
     <ul class="plain">{cv.education.map((e) => <li>{e}</li>)}</ul>
     <p class="soft">{cv.languages}</p>
@@ -51,6 +56,17 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
   .cv .lead { font-size: var(--step-statement); line-height: 1.25; color: var(--soft); margin-top: 0.5rem; }
   .cv-name { font-family: var(--font-display); font-weight: 400; font-size: var(--step-head); line-height: 0.95; letter-spacing: -0.03em; }
   .cv h2 { font-size: var(--step-statement); margin: 3rem 0 1rem; }
+  /* Linea de tiempo: el trazo con bolas del emblema; la rellena es el puesto actual. */
+  .path { position: relative; padding-left: 2.25rem; }
+  .path li { position: relative; }
+  .path li + li { margin-top: 2.5rem; }
+  .path li::before { content: ''; position: absolute; left: -2.25rem; top: 0.1rem; width: 1rem; height: 1rem; border: 3px solid var(--accent); border-radius: 50%; background: var(--bg); }
+  .path .is-now::before { background: var(--accent); }
+  .path li::after { content: ''; position: absolute; left: calc(-2.25rem + 0.5rem - 1px); top: 1.35rem; bottom: -2.35rem; width: 2px; background: var(--deep); }
+  .path li:last-child::after { bottom: 0; background: linear-gradient(var(--deep), transparent); }
+  .path h3 { font-size: 1.25rem; margin: 0.35rem 0 0.6rem; }
+  .path h3 > span:not(.tag) { color: var(--accent); }
+
   .plain { list-style: none; padding: 0; }
   .plain li + li { margin-top: 0.35rem; }
 

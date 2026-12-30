@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { formatDate, otherLang, routes, t, type Lang } from '../i18n/ui';
-import type { Entry } from '../lib/content';
+import { readingMinutes, type Entry } from '../lib/content';
 import { ogPath } from '../lib/og';
 
 interface Props {
@@ -52,6 +52,8 @@ const schema = {
         <dl>
           <dt>{lang === 'es' ? 'Fecha' : 'Date'}</dt>
           <dd><time datetime={date.toISOString()}>{formatDate(lang, date)}</time>{draft && <span class="tag">{t(lang, 'draft')}</span>}</dd>
+          <dt class="next">{t(lang, 'post.reading')}</dt>
+          <dd class="nums">{readingMinutes(entry)} min</dd>
         </dl>
         {stack.length > 0 && <dl><dt>Stack</dt><dd>{stack.join(' · ')}</dd></dl>}
         <a class="more" href={routes[lang][kind]}>{t(lang, 'post.back')}</a>

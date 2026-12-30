@@ -179,6 +179,7 @@ p { text-wrap: pretty; }
 .entry-aside { position: sticky; top: 6rem; display: grid; gap: 1.75rem; font-size: var(--step-small); }
 .entry-aside dt { font: 500 var(--step-small) var(--font-code); color: var(--accent); margin-bottom: 0.35rem; }
 .entry-aside dd { color: var(--soft); }
+.entry-aside dt.next { margin-top: 1.75rem; }
 .entry-aside .result-box { padding: 1.25rem; background: var(--field); border-left: 2px solid var(--accent); color: var(--ink); font-size: var(--step-body); line-height: 1.45; }
 @media (max-width: 60rem) {
   .entry-grid { grid-template-columns: minmax(0, 1fr); }

@@ -7,9 +7,9 @@ export interface Cv {
   name: string;
   headline: string;
   location: string;
-  now: string;
+  // De la mas reciente a la mas antigua; sin `to`, es el puesto actual.
+  jobs: { role: string; org: string; from: number; to?: number; text: string }[];
   home: string;
-  before: string;
   // stack: el grupo sale tambien en la franja de tecnologias de la portada.
   skills: { group: string; items: string[]; stack?: boolean }[];
   education: string[];
