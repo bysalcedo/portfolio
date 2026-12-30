@@ -32,7 +32,8 @@ Una entrada solo se publica con `draft: false`. Si falta la versión inglesa, `/
 marcada como `ES`.
 
 El diseño es tipográfico, sin fotos: Archivo Black para titulares y monoespaciada para etiquetas, sobre
-la paleta de /bySalcedo. Las únicas imágenes son los diagramas de los postmortems. La imagen Open Graph
+la paleta de /bySalcedo. Las únicas imágenes son los diagramas de los postmortems y los iconos de línea
+de los casos, uno por `kind` (`src/components/KindIcon.astro`; un `kind` nuevo sin icono rompe el build). La imagen Open Graph
 de cada entrada se genera en el build (`src/lib/og.ts`); `public/og.png`, la general, se hace a mano con
 el mismo estilo que el hero.
 

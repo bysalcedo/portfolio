@@ -52,3 +52,40 @@
     })
     .finally(() => clearTimeout(timer));
 })();
+
+// Tarjeta en vivo: los comandos se escriben solos, una vez. El texto ya esta en el HTML: aqui solo se
+// va descubriendo. Con movimiento reducido se queda como llega.
+(() => {
+  const term = document.querySelector('[data-typing]');
+  if (!term) return;
+  const done = () => { term.classList.remove('is-typing'); term.removeAttribute('data-typing'); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { done(); return; }
+  term.classList.add('is-typing');
+  const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+  const type = async (el) => {
+    const text = el.textContent;
+    const typed = document.createElement('span');
+    const rest = document.createElement('span');
+    typed.className = 'typed';
+    rest.className = 'rest';
+    el.replaceChildren(typed, rest);
+    for (let i = 0; i <= text.length; i++) {
+      typed.textContent = text.slice(0, i);
+      rest.textContent = text.slice(i);
+      await wait(28 + Math.random() * 34);
+    }
+    el.textContent = text;
+  };
+  const run = async () => {
+    for (const step of term.querySelectorAll('[data-step]')) {
+      const cmd = step.querySelector('[data-type]');
+      if (cmd) { const t = type(cmd); step.classList.add('is-on'); await t; }
+      else { step.classList.add('is-on'); await wait(320); }
+    }
+    done();
+  };
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+  }, { threshold: 0.2 });
+  io.observe(term);
+})();

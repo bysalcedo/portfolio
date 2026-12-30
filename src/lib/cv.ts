@@ -10,7 +10,8 @@ export interface Cv {
   now: string;
   home: string;
   before: string;
-  skills: { group: string; items: string[] }[];
+  // stack: el grupo sale tambien en la franja de tecnologias de la portada.
+  skills: { group: string; items: string[]; stack?: boolean }[];
   education: string[];
   languages: string;
 }

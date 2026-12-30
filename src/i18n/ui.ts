@@ -32,9 +32,11 @@ export const ui = {
     'hero.cv': 'CV',
 
     'hero.hello': 'Hola, soy',
+    'hero.links': 'Perfiles y correo',
+    'stack.title': 'Tecnologías con las que trabajo',
     'term.title': 'ebro · en vivo',
     'term.comment': '# respuesta del cluster en {ms} ms, desde Cantabria',
-    'term.label': 'Datos en vivo: qué pod y qué nodo del cluster Ebro han contestado a esta visita.',
+    'term.label': 'Terminal con datos en vivo: qué pod y qué nodo del cluster Ebro han contestado a esta visita, cuántos casos hay y cuál es el último artículo.',
     'term.offline': '# Ebro no responde ahora mismo; esta página la sirve el edge de Cloudflare',
 
     'now.title': 'Ahora',
@@ -137,9 +139,11 @@ export const ui = {
     'hero.cv': 'CV',
 
     'hero.hello': 'Hi, I am',
+    'hero.links': 'Profiles and email',
+    'stack.title': 'Technologies I work with',
     'term.title': 'ebro · live',
     'term.comment': '# cluster answered in {ms} ms, from Cantabria',
-    'term.label': 'Live data: which pod and which node of the Ebro cluster answered this visit.',
+    'term.label': 'Terminal with live data: which pod and which node of the Ebro cluster answered this visit, how many case studies there are and the latest article.',
     'term.offline': '# Ebro is not answering right now; this page is served by the Cloudflare edge',
 
     'now.title': 'Now',

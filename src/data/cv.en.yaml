@@ -20,18 +20,22 @@ before: >-
   environments, Linux and Windows servers and the company's move to Office 365 email.
 skills:
   - group: Cloud
+    stack: true
     items: [Azure, AWS, Google Cloud, OCI, Cloudflare]
   - group: Architecture
     items: [Landing zones, Hybrid and multicloud, High availability, Disaster recovery]
   - group: Kubernetes
+    stack: true
     items: [RKE2, AKS, EKS, GKE, Helm, ArgoCD, Velero]
   - group: IaC and CI/CD
+    stack: true
     items: [Terraform, Ansible, Bicep, CloudFormation, GitHub Actions, GitLab, Renovate]
   - group: Networking
     items: [VPN, ExpressRoute, Direct Connect, Interconnect, FastConnect]
   - group: Security
     items: [IAM and RBAC, SSO with OIDC, MFA, Zero Trust, ISO 27001, GDPR]
   - group: Observability
+    stack: true
     items: [Prometheus, Grafana, Loki, Azure Monitor, CloudWatch]
   - group: Team
     items: [Team of four, Technical leadership, Cross-team coordination, FinOps]

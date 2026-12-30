@@ -1,0 +1,50 @@
+---
+// Icono del tipo de caso: trazo redondo rematado en bolas, como los brazos del emblema (Emblem.astro).
+// Decorativo: el tipo va escrito al lado. Un `kind` sin icono rompe el build, para no publicar el hueco.
+interface Props { kind: string; class?: string }
+const { kind, class: cls } = Astro.props;
+
+type Glyph = { d?: string; balls: [number, number][] };
+const glyphs = {
+  // Tres control planes y su quorum.
+  platform: { d: 'M24 9 40 37H8Z', balls: [[24, 9], [40, 37], [8, 37]] },
+  // Rama que vuelve a main.
+  gitops: { d: 'M13 9V39M13 30C13 21 35 27 35 15', balls: [[13, 9], [13, 39], [35, 13]] },
+  // Vuelta atras hasta el punto de restauracion.
+  backups: { d: 'M10 14V24H20M11 23A15 15 0 1 1 13 33', balls: [[25, 25]] },
+  // Llave.
+  identity: { d: 'M22 24H43M35 24V32M43 24V30M22 24A7 7 0 1 1 8 24A7 7 0 1 1 22 24', balls: [[15, 24]] },
+  // Pulso.
+  observability: { d: 'M5 26H14L20 11 28 38 33 24H38', balls: [[40, 24]] },
+  // Escudo.
+  security: { d: 'M24 6 39 12V23C39 32 33 38 24 42 15 38 9 32 9 23V12Z', balls: [[24, 23]] },
+  // Lupa.
+  seo: { d: 'M29 29 41 41M33 21A12 12 0 1 1 9 21A12 12 0 1 1 33 21', balls: [[21, 21]] },
+  // Arbol de red.
+  networking: { d: 'M24 10V24M9 37V24H39V37M24 24V37', balls: [[24, 9], [9, 38], [24, 38], [39, 38]] },
+  // Mandos.
+  operations: { d: 'M7 12H41M7 24H41M7 36H41', balls: [[31, 12], [16, 24], [27, 36]] },
+  // Aviso.
+  incident: { d: 'M24 7 43 40H5ZM24 19V27', balls: [[24, 33]] },
+} satisfies Record<string, Glyph>;
+
+const byKind: Record<string, keyof typeof glyphs> = {
+  Plataforma: 'platform', Platform: 'platform',
+  GitOps: 'gitops',
+  Backups: 'backups',
+  'Identidad y red': 'identity', 'Identity and network': 'identity',
+  Observabilidad: 'observability', Observability: 'observability',
+  Seguridad: 'security', Security: 'security',
+  SEO: 'seo',
+  Redes: 'networking', Networking: 'networking',
+  Operaciones: 'operations', Operations: 'operations',
+  Incidente: 'incident', Incident: 'incident',
+};
+const key = byKind[kind];
+if (!key) throw new Error(`KindIcon: sin icono para el tipo de caso "${kind}" (src/components/KindIcon.astro)`);
+const glyph: Glyph = glyphs[key];
+---
+<svg class={cls} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <path d={glyph.d} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="currentColor">{glyph.balls.map(([cx, cy]) => <circle cx={cx} cy={cy} r="4" />)}</g>
+</svg>
