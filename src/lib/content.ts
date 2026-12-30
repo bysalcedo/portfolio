@@ -22,6 +22,13 @@ export async function entries<K extends Kind>(kind: K, lang: Lang): Promise<Entr
   ) as Entry<K>[];
 }
 
+// Minutos de lectura: 220 palabras por minuto, sin contar bloques de codigo ni imagenes.
+export function readingMinutes(entry: { body?: string }): number {
+  const text = (entry.body ?? '').replace(/```[\s\S]*?```/g, ' ').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+  const words = text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu)?.length ?? 0;
+  return Math.max(1, Math.round(words / 220));
+}
+
 export async function staticPaths(kind: Kind, lang: Lang) {
   const mine = await entries(kind, lang);
   const other = await entries(kind, lang === 'es' ? 'en' : 'es');
