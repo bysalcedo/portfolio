@@ -35,7 +35,7 @@ for (const [kind, paths] of Object.entries(sections)) {
 lastmod.set(`${site}/`, newest(byLang.es));
 lastmod.set(`${site}/en/`, newest(byLang.en));
 
-// CV y privacidad no tienen fecha en el contenido: se toma la del ultimo commit que toco sus
+// CV, privacidad y agentes no tienen fecha en el contenido: se toma la del ultimo commit que toco sus
 // ficheros. Sin historial completo (clon superficial) o sin git, no llevan lastmod: mejor que
 // uno falso. La CI clona con fetch-depth: 0 para que IndexNow las avise cuando cambian.
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -53,17 +53,20 @@ const datedPages = {
   '/en/cv/': ['src/views/Cv.astro', 'src/lib/cv.ts', 'src/data/cv.en.yaml'],
   '/privacidad/': ['src/views/Privacy.astro'],
   '/en/privacy/': ['src/views/Privacy.astro'],
+  '/agentes/': ['src/views/Agents.astro', 'src/lib/agents.ts'],
+  '/en/agents/': ['src/views/Agents.astro', 'src/lib/agents.ts'],
 };
 for (const [path, files] of Object.entries(datedPages)) {
   const d = commitDate(files);
   if (d) lastmod.set(`${site}${path}`, d);
 }
 
-// El plugin empareja idiomas por ruta, y /casos/ no casa con /en/cases/ ni /privacidad/ con
-// /en/privacy/: se anaden a mano.
+// El plugin empareja idiomas por ruta, y /casos/ no casa con /en/cases/, ni /privacidad/ con
+// /en/privacy/, ni /agentes/ con /en/agents/: se anaden a mano.
 const altPairs = [
   ['/casos/', '/en/cases/'],
   ['/privacidad/', '/en/privacy/'],
+  ['/agentes/', '/en/agents/'],
 ];
 const localizedAlt = (url) => {
   const path = url.slice(site.length);
