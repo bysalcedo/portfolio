@@ -26,6 +26,8 @@ npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZ
 | Diagramas de los postmortems, uno por idioma | `src/content/blog/img/{es,en}/<slug>.png` |
 | Portadas y diagramas para dev.to | `public/img/devto/` |
 | Textos de la interfaz | `src/i18n/ui.ts` |
+| `/agentes/` y `/agents.json` (contacto, contenido y normas para agentes de IA) | `src/lib/agents.ts` |
+| `/llms.txt`: el resumen es fijo; casos y artículos salen del contenido | `src/pages/llms.txt.ts` |
 | Privacidad y aviso legal (fecha al final; revisarla si cambia el hosting o la analítica) | `src/views/Privacy.astro` |
 
 Una entrada solo se publica con `draft: false`. Si falta la versión inglesa, `/en/` sirve la española

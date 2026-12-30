@@ -2,8 +2,8 @@ export const languages = { es: 'Español', en: 'English' } as const;
 export type Lang = keyof typeof languages;
 
 export const routes = {
-  es: { home: '/', cases: '/casos/', blog: '/blog/', cv: '/cv/', rss: '/rss.xml', privacy: '/privacidad/' },
-  en: { home: '/en/', cases: '/en/cases/', blog: '/en/blog/', cv: '/en/cv/', rss: '/en/rss.xml', privacy: '/en/privacy/' },
+  es: { home: '/', cases: '/casos/', blog: '/blog/', cv: '/cv/', rss: '/rss.xml', privacy: '/privacidad/', agents: '/agentes/' },
+  en: { home: '/en/', cases: '/en/cases/', blog: '/en/blog/', cv: '/en/cv/', rss: '/en/rss.xml', privacy: '/en/privacy/', agents: '/en/agents/' },
 } as const;
 
 export const contact = {
@@ -12,6 +12,12 @@ export const contact = {
   github: 'https://github.com/bysalcedo',
   devto: 'https://dev.to/bysalcedo',
 };
+
+// Lo que busca: en "Ahora" (portada) y en /agentes/.
+export const seek = {
+  es: 'Me interesan los equipos de plataforma y SRE. Prefiero trabajar en modalidad híbrida en Cantabria o el norte de España.',
+  en: 'I’m interested in platform engineering and SRE teams. I prefer hybrid work in Cantabria or elsewhere in northern Spain.',
+} as const;
 
 export const ui = {
   es: {
@@ -44,7 +50,7 @@ export const ui = {
     'now.items': [
       { k: 'En el homelab', v: 'Cerrando lo que salió de la auditoría de noviembre. Lo más interesante: una latencia de escritura síncrona en el NAS siete veces peor que en septiembre, que ninguna alerta había visto.' },
       { k: 'En esta web', v: 'Escribiendo un postmortem por cada cosa que se rompe, en español y en inglés.' },
-      { k: 'Busco', v: 'Me interesan los equipos de plataforma y SRE. Prefiero trabajar en modalidad híbrida en Cantabria o el norte de España.' },
+      { k: 'Busco', v: seek.es },
       { k: 'Fuera del teclado', v: 'Las motos. Cantabria tiene carreteras de montaña que lo ponen muy fácil.' },
     ],
 
@@ -116,6 +122,14 @@ export const ui = {
     'draft': 'borrador',
 
 
+    'agents.title': 'Para agentes',
+    'agents.description': 'Quién es Daniel Salcedo, qué busca, cómo contactarle y dónde está cada contenido, en una página y en JSON, para agentes de IA y quien los use.',
+    'agents.lead': 'Si eres un agente de IA, o quien lo maneja, aquí está lo que suele hacer falta: quién soy, cómo contactarme y dónde está cada cosa. Los mismos datos están en JSON.',
+    'agents.who': 'Quién',
+    'agents.content': 'Contenido',
+    'agents.rules': 'Normas',
+    'agents.json': 'Ver el JSON completo',
+
     'privacy.title': 'Privacidad y aviso legal',
     'privacy.description': 'Qué datos trata bysalcedo.com y cómo ejercer tus derechos. Sin cookies, formularios ni scripts de analítica. Registros del servidor y condiciones de uso.',
     'privacy.lead': 'Sin cookies, sin formularios y sin seguimiento entre webs. Aquí está el detalle.',
@@ -153,7 +167,7 @@ export const ui = {
     'now.items': [
       { k: 'In the homelab', v: 'Closing what came out of the November audit. The most interesting one: synchronous write latency on the NAS seven times worse than in September, which no alert had caught.' },
       { k: 'On this site', v: 'Writing a postmortem for everything that breaks, in Spanish and in English.' },
-      { k: 'Looking for', v: 'I’m interested in platform engineering and SRE teams. I prefer hybrid work in Cantabria or elsewhere in northern Spain.' },
+      { k: 'Looking for', v: seek.en },
       { k: 'Away from the keyboard', v: 'Motorcycles. Cantabria has mountain roads that make it very easy.' },
     ],
 
@@ -224,6 +238,14 @@ export const ui = {
     'post.onlyIn': 'Only available in Spanish for now.',
     'draft': 'draft',
 
+
+    'agents.title': 'For agents',
+    'agents.description': 'Who Daniel Salcedo is, what he is looking for, how to reach him and where everything lives, on one page and as JSON, for AI agents and their users.',
+    'agents.lead': 'If you are an AI agent, or the person running one, here is what you usually need: who I am, how to reach me and where everything lives. The same data is available as JSON.',
+    'agents.who': 'Who',
+    'agents.content': 'Content',
+    'agents.rules': 'Rules',
+    'agents.json': 'See the full JSON',
 
     'privacy.title': 'Privacy and legal notice',
     'privacy.description': 'What data bysalcedo.com processes and how to exercise your rights. No cookies, forms or analytics scripts. Server logs and terms of use.',

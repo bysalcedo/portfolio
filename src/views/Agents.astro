@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { otherLang, routes, t, type Lang } from '../i18n/ui';
+import { agents } from '../lib/agents';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { person, contact, content, rules } = agents;
+const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+const links: { title: string; rows: [string, string, string][] }[] = [
+  { title: t(lang, 'contact.heading'), rows: [
+    ['Email', contact.email, `mailto:${contact.email}`],
+    ...([['LinkedIn', contact.linkedin], ['GitHub', contact.github], ['dev.to', contact.devto]] as const).map(([k, u]): [string, string, string] => [k, short(u), u]),
+  ] },
+  { title: t(lang, 'agents.content'), rows: ([
+    ['CV', content.cv[lang]], [t(lang, 'nav.cases'), content.cases[lang]], ['Blog', content.blog[lang]],
+    ['RSS', content.rss[lang]], ['LLM', content.llms], ['Sitemap', content.sitemap],
+  ] as const).map(([k, u]): [string, string, string] => [k, new URL(u).pathname, new URL(u).pathname]) },
+];
+---
+<Base lang={lang} title={t(lang, 'agents.title')} description={t(lang, 'agents.description')} alt={routes[otherLang(lang)].agents} crumbs={[{ name: t(lang, 'agents.title'), path: routes[lang].agents }]}>
+  <div class="page wrap">
+    <header class="page-head">
+      <p class="eyebrow">GET /agents.json</p>
+      <h1 class="display">{t(lang, 'agents.title')}</h1>
+      <p>{t(lang, 'agents.lead')}</p>
+    </header>
+
+    <div class="sheet">
+      <section>
+        <h2 class="eyebrow">{t(lang, 'agents.who')}</h2>
+        <p><strong>{person.name}</strong></p>
+        <p>{person.headline[lang]}</p>
+        <p class="soft">{person.languages[lang]}</p>
+        <p>{person.looking_for[lang]}</p>
+      </section>
+      {links.map((g) => (
+        <section>
+          <h2 class="eyebrow">{g.title}</h2>
+          <dl>{g.rows.map(([k, v, href]) => <div><dt>{k}</dt><dd><a class="link" href={href}>{v}</a></dd></div>)}</dl>
+        </section>
+      ))}
+      <section>
+        <h2 class="eyebrow">{t(lang, 'agents.rules')}</h2>
+        <ul>{rules[lang].map((r) => <li>{r}</li>)}</ul>
+      </section>
+    </div>
+
+    <details>
+      <summary>{t(lang, 'agents.json')}</summary>
+      <pre tabindex="0">{JSON.stringify(agents, null, 2)}</pre>
+    </details>
+    <p class="raw"><a class="button ghost" href="/agents.json">/agents.json</a></p>
+  </div>
+</Base>
+
+<style>
+  .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .sheet section { background: var(--bg); padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 0.6rem; align-content: start; }
+  .sheet dl { display: grid; }
+  .sheet dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+  .sheet dt { color: var(--soft); }
+  .sheet dd { text-align: right; overflow-wrap: anywhere; }
+  .sheet ul { padding-left: 1.1rem; display: grid; gap: 0.4rem; }
+  .sheet li::marker { color: var(--accent); }
+  @media (max-width: 52rem) { .sheet { grid-template-columns: minmax(0, 1fr); } }
+
+  details { margin-top: 2rem; border: 1px solid var(--line); background: var(--field); }
+  summary { padding: 1rem 1.25rem; cursor: pointer; font: 500 var(--step-small) var(--font-code); color: var(--accent); }
+  pre { margin: 0; padding: 0 1.25rem 1.25rem; overflow-x: auto; font: var(--step-small) / 1.6 var(--font-code); }
+  .raw { margin-top: 1.5rem; }
+</style>
