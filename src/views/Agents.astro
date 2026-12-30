@@ -10,7 +10,7 @@ const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\
 const links: { title: string; rows: [string, string, string][] }[] = [
   { title: t(lang, 'contact.heading'), rows: [
     ['Email', contact.email, `mailto:${contact.email}`],
-    ...([['LinkedIn', contact.linkedin], ['GitHub', contact.github], ['dev.to', contact.devto]] as const).map(([k, u]): [string, string, string] => [k, short(u), u]),
+    ...([['LinkedIn', contact.linkedin], ['GitHub', contact.github], ['dev.to', contact.devto], ['X', contact.x]] as const).map(([k, u]): [string, string, string] => [k, short(u), u]),
   ] },
   { title: t(lang, 'agents.content'), rows: ([
     ['CV', content.cv[lang]], [t(lang, 'nav.cases'), content.cases[lang]], ['Blog', content.blog[lang]],

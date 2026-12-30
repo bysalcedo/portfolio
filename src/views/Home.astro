@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BrandIcon from '../components/BrandIcon.astro';
 import CaseCards from '../components/CaseCards.astro';
 import PostRows from '../components/PostRows.astro';
 import Emblem from '../components/Emblem.astro';
@@ -32,10 +33,11 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
           <a class="button ghost" href={r.cv}>{t(lang, 'hero.cv')}</a>
         </div>
         <ul class="hero-links" aria-label={t(lang, 'hero.links')} data-reveal style="--i:4">
-          <li><a class="link" href={contact.linkedin} rel="me">LinkedIn</a></li>
-          <li><a class="link" href={contact.github} rel="me">GitHub</a></li>
-          <li><a class="link" href={contact.devto} rel="me">dev.to</a></li>
-          <li><a class="link" href={mail}>Email</a></li>
+          <li><a class="link" href={contact.linkedin} rel="me"><BrandIcon name="linkedin" />LinkedIn</a></li>
+          <li><a class="link" href={contact.github} rel="me"><BrandIcon name="github" />GitHub</a></li>
+          <li><a class="link" href={contact.x} rel="me"><BrandIcon name="x" />X</a></li>
+          <li><a class="link" href={contact.devto} rel="me"><BrandIcon name="devto" />dev.to</a></li>
+          <li><a class="link" href={mail}><BrandIcon name="email" />Email</a></li>
         </ul>
       </div>
       <div data-reveal style="--i:4"><LiveTerm lang={lang} cases={cases.length} latest={posts[0].slug} /></div>
@@ -163,7 +165,7 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
   .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 2.25rem; }
 
   .hero-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.75rem; font: 500 var(--step-small) var(--font-code); color: var(--soft); }
-  .hero-links a { display: inline-block; padding-block: 0.35rem; }
+  .hero-links a { display: inline-flex; align-items: center; gap: 0.5rem; padding-block: 0.35rem; }
   @media (hover: hover) and (pointer: fine) { .hero-links a:hover { color: var(--accent); } }
 
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--line); }

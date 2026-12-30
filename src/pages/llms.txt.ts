@@ -11,7 +11,7 @@ export async function GET({ site }: APIContext) {
 
 > Technical Lead y arquitecto multicloud en Minsait (Indra). Dirige un equipo de cuatro ingenieros y diseña landing zones en Azure, AWS, Google Cloud y OCI con Terraform y CI/CD. En Ebro, su laboratorio personal de Kubernetes, prueba la recuperación de datos y la alta disponibilidad. Le interesan los equipos de plataforma y SRE y prefiere trabajar en modalidad híbrida en Cantabria o el norte de España.
 
-Perfiles de Daniel Salcedo Rodríguez: [LinkedIn](${contact.linkedin}), [GitHub](${contact.github}) y [DEV Community](${contact.devto}). El CV completo se envía por email a quien lo pida.
+Perfiles de Daniel Salcedo Rodríguez: [LinkedIn](${contact.linkedin}), [GitHub](${contact.github}), [DEV Community](${contact.devto}) y [X](${contact.x}). El CV completo se envía por email a quien lo pida.
 
 ## Perfil
 
