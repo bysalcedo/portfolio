@@ -127,7 +127,6 @@ export const ui = {
     'agents.lead': 'Si eres un agente de IA, o quien lo maneja, aquí está lo que suele hacer falta: quién soy, cómo contactarme y dónde está cada cosa. Los mismos datos están en JSON.',
     'agents.who': 'Quién',
     'agents.content': 'Contenido',
-    'agents.live': 'En vivo',
     'agents.rules': 'Normas',
     'agents.json': 'Ver el JSON completo',
 
@@ -245,7 +244,6 @@ export const ui = {
     'agents.lead': 'If you are an AI agent, or the person running one, here is what you usually need: who I am, how to reach me and where everything lives. The same data is available as JSON.',
     'agents.who': 'Who',
     'agents.content': 'Content',
-    'agents.live': 'Live',
     'agents.rules': 'Rules',
     'agents.json': 'See the full JSON',
 

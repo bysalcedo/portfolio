@@ -5,7 +5,7 @@ import { agents } from '../lib/agents';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { person, contact, content, live, rules } = agents;
+const { person, contact, content, rules } = agents;
 const short = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 const links: { title: string; rows: [string, string, string][] }[] = [
   { title: t(lang, 'contact.heading'), rows: [
@@ -41,10 +41,7 @@ const links: { title: string; rows: [string, string, string][] }[] = [
         </section>
       ))}
       <section>
-        <h2 class="eyebrow">{t(lang, 'agents.live')}</h2>
-        <p><a class="link" href={live.url}>{short(live.url)}</a></p>
-        <p class="soft">{live.about[lang]}</p>
-        <h2 class="eyebrow rules">{t(lang, 'agents.rules')}</h2>
+        <h2 class="eyebrow">{t(lang, 'agents.rules')}</h2>
         <ul>{rules[lang].map((r) => <li>{r}</li>)}</ul>
       </section>
     </div>
@@ -60,7 +57,6 @@ const links: { title: string; rows: [string, string, string][] }[] = [
 <style>
   .sheet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .sheet section { background: var(--bg); padding: clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 0.6rem; align-content: start; }
-  .sheet .rules { margin-top: 1.25rem; }
   .sheet dl { display: grid; }
   .sheet dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
   .sheet dt { color: var(--soft); }

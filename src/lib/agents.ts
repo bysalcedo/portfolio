@@ -1,5 +1,7 @@
 // Contrato de /agents.json, que tambien pinta /agentes/ y /en/agents/: una sola fuente. No es un
 // estandar; el resumen para LLM que si siguen algunas herramientas es /llms.txt.
+// Solo ficheros estaticos (gratis en Workers). El endpoint en vivo de Ebro no se anuncia aqui a
+// proposito: seria invitar a los bots a llamar al cluster de casa.
 import { contact, routes, seek, type Lang } from '../i18n/ui';
 import { loadCv } from './cv';
 
@@ -26,13 +28,6 @@ export const agents = {
     blog: both((l) => abs(routes[l].blog)),
     rss: both((l) => abs(routes[l].rss)),
     sitemap: abs('/sitemap-index.xml'),
-  },
-  live: {
-    url: 'https://ebro.bysalcedo.com/served-by.json',
-    about: {
-      es: 'Qué pod y qué nodo del cluster Ebro contestan. Limitado a dos peticiones por segundo.',
-      en: 'Which pod and which node of the Ebro cluster answer. Limited to two requests per second.',
-    },
   },
   rules: {
     es: [
