@@ -47,7 +47,7 @@ export const ui = {
     'term.offline': '# Ebro no responde ahora mismo; esta página la sirve el edge de Cloudflare',
 
     'now.title': 'Ahora',
-    'now.updated': 'Actualizado el 27 de noviembre de 2026',
+    'now.updated': 'Actualizado el 1 de enero de 2027',
     'now.items': [
       { k: 'En el homelab', v: 'Cerrando lo que salió de la auditoría de noviembre. Lo más interesante: una latencia de escritura síncrona en el NAS siete veces peor que en septiembre, que ninguna alerta había visto.' },
       { k: 'En esta web', v: 'Escribiendo un postmortem por cada cosa que se rompe, en español y en inglés.' },
@@ -164,7 +164,7 @@ export const ui = {
     'term.offline': '# Ebro is not answering right now; this page is served by the Cloudflare edge',
 
     'now.title': 'Now',
-    'now.updated': 'Updated on 27 November 2026',
+    'now.updated': 'Updated on 1 January 2027',
     'now.items': [
       { k: 'In the homelab', v: 'Closing what came out of the November audit. The most interesting one: synchronous write latency on the NAS seven times worse than in September, which no alert had caught.' },
       { k: 'On this site', v: 'Writing a postmortem for everything that breaks, in Spanish and in English.' },
