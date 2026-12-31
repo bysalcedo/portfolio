@@ -1,8 +1,8 @@
 ---
 title: "Ansible Galaxy no se cayó: lo desconectaron por un incidente de seguridad"
 description: "Cambié las descargas de sitio para salir del paso y me olvidé del tema. Al día siguiente se supo lo que había detrás, y me tocó averiguar qué me había bajado yo de Galaxy en diciembre."
-date: 2027-01-02
-draft: true
+date: 2026-12-31
+draft: false
 format: postmortem
 stack: [Ansible, Renovate, GitHub Actions, Kubernetes, cadena de suministro]
 ---
