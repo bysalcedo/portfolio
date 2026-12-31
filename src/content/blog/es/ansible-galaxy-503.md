@@ -52,26 +52,32 @@ Lo visible fueron dos ejecuciones de Renovate y un build. Lo que no vi salió al
 | Dónde | Qué descargó de Galaxy | Comprobación |
 |---|---|---|
 | Bastión de administración | Tres colecciones, el 23 de diciembre | Dos, idénticas a git; la tercera ya no existe |
-| Imagen de CI | Cuatro colecciones, el 13 y el 16 de diciembre | Pendiente |
+| Imágenes de CI | Cuatro colecciones en cada una, entre el 11 y el 23 de diciembre | Idénticas a git |
 | Portátil | Nada que siga instalado: su Ansible es de noviembre y viene de PyPI | No aplica |
 
-La imagen de CI se construyó siete veces en esos días, y dos de esas versiones llegaron a usarse, hasta
-el 27. El job que carga las colecciones analiza el repositorio con permiso de solo lectura. El bastión me
-preocupaba más: es la máquina desde la que administro el resto, y tres horas después de instalar las
-colecciones ya había ejecutado código de una de ellas.
+La imagen de CI se construyó siete veces en esos días. Cuatro versiones se publicaron y dos llegaron a
+usarse, hasta el 27. El job que carga las colecciones analiza el repositorio con permiso de solo lectura.
+El bastión me preocupaba más: es la máquina desde la que administro el resto, y tres horas después de
+instalar las colecciones ya había ejecutado código de una de ellas.
 
 ## La comprobación
 
-Volver a descargar de Galaxy no sirve: enseña lo que sirve hoy, no lo que recibí entonces. Comparé los
-ficheros instalados en el bastión con el tag de cada versión en GitHub, sin ejecutar nada:
+Volver a descargar de Galaxy no sirve: enseña lo que sirve hoy, no lo que recibí entonces. Comparé las
+copias que conservaba con el tag de cada versión en GitHub, sin ejecutar nada.
+
+**En CI**, las cuatro imágenes publicadas seguían en el registro de contenedores. Los 4.266 ficheros de
+colecciones que lleva cada una coinciden con git.
+
+**En el bastión**, dos de tres:
 
 - `ansible.posix` 2.2.2: 205 de 205 ficheros idénticos.
 - `community.library_inventory_filtering_v1` 1.1.5: 65 de 65.
-- `community.general` 13.4.0: **no lo puedo saber**. El 27 la sustituí por la 14.1.0 y la copia anterior
-  desapareció. La nueva sí coincide con su tag.
+- `community.general` 13.4.0: **no lo puedo demostrar**. El 27 la sustituí por la 14.1.0, que sí coincide
+  con su tag, y la copia anterior desapareció. Queda una prueba indirecta: la CI había descargado esa
+  misma versión 18 minutos antes, y su copia está intacta.
 
-Fuera de la comparación quedan los manifiestos que genera Galaxy al empaquetar y la caché de Python, que
-se creó en mi máquina.
+Fuera de la comparación quedan los manifiestos y metadatos que añade Galaxy y la caché de Python, que se
+creó en mi máquina.
 
 No he encontrado nada sospechoso. No es lo mismo que haberlo descartado todo.
 
@@ -79,7 +85,7 @@ No he encontrado nada sospechoso. No es lo mismo que haberlo descartado todo.
 
 Primero, la disponibilidad. Renovate consulta ahora las versiones en los tags de GitHub, y la imagen de
 CI instala desde ahí. Los dos cambios se fusionaron la mañana del 27, unas 33 horas antes del aviso
-oficial, así que retiraron la imagen dudosa por casualidad.
+oficial, así que retiraron por casualidad la imagen que luego tuve que comprobar.
 
 Eso cambia de proveedor, pero no resuelve el problema de fondo. Yo tenía las versiones fijadas:
 
@@ -113,8 +119,8 @@ bastión todavía instala por número de versión, y es lo siguiente que cambia.
 
 - **Una caída de un proveedor de código también es una pregunta de seguridad.** Rodearla está bien.
   Después toca mirar qué se descargó de allí y cuándo.
-- **Actualizar borra pruebas.** Al subir de versión perdí la única copia que me habría dado la respuesta.
-  Guardar el hash de lo que se instala cuesta una línea.
+- **Actualizar borra pruebas.** En el bastión, al subir de versión, perdí la copia que me habría dado la
+  respuesta. En CI la conservaba, porque cada imagen queda guardada con su digest.
 - **La misma dependencia no pesa igual en todas partes.** En un job de solo lectura es una molestia; en
   la máquina que administra las demás, no.
 - **Un registro no debería tumbar todo lo demás.** Renovate dejó de revisar decenas de aplicaciones por
