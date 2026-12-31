@@ -49,8 +49,8 @@ export const ui = {
     'now.title': 'Ahora',
     'now.updated': 'Actualizado el 1 de enero de 2027',
     'now.items': [
-      { k: 'En el homelab', v: 'Cerrando lo que salió de la auditoría de noviembre. Lo más interesante: una latencia de escritura síncrona en el NAS siete veces peor que en septiembre, que ninguna alerta había visto.' },
-      { k: 'En esta web', v: 'Escribiendo un postmortem por cada cosa que se rompe, en español y en inglés.' },
+      { k: 'En el homelab', v: 'Cerrando la auditoría de diciembre. El día a día está sano; lo que fallaba solo se nota el día malo: el plan para recuperar el cluster entero dependía de una herramienta que se instalaba después. Ya está reescrito, y en enero lo ensayo en una máquina aislada.' },
+      { k: 'En esta web', v: 'Escribiendo sobre lo que se rompe y lo que cambio en casa, en español y en inglés. Lo último: la migración de 46 certificados a P-384.' },
       { k: 'Busco', v: seek.es },
       { k: 'Fuera del teclado', v: 'Las motos. Cantabria tiene carreteras de montaña que lo ponen muy fácil.' },
     ],
@@ -166,8 +166,8 @@ export const ui = {
     'now.title': 'Now',
     'now.updated': 'Updated on 1 January 2027',
     'now.items': [
-      { k: 'In the homelab', v: 'Closing what came out of the November audit. The most interesting one: synchronous write latency on the NAS seven times worse than in September, which no alert had caught.' },
-      { k: 'On this site', v: 'Writing a postmortem for everything that breaks, in Spanish and in English.' },
+      { k: 'In the homelab', v: 'Closing out the December audit. Day to day it is healthy; what was broken only shows on a bad day: the plan for recovering the whole cluster relied on a tool that was installed later. It is rewritten, and in January I will rehearse it on an isolated machine.' },
+      { k: 'On this site', v: 'Writing about what breaks and what I change at home, in Spanish and in English. The latest: moving 46 certificates to P-384.' },
       { k: 'Looking for', v: seek.en },
       { k: 'Away from the keyboard', v: 'Motorcycles. Cantabria has mountain roads that make it very easy.' },
     ],
