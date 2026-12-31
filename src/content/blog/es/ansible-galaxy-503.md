@@ -1,101 +1,95 @@
 ---
-title: "El 503 de Ansible Galaxy que resultó ser una brecha"
-description: "Rodeé una caída de Galaxy en unas horas y seguí con mi día. Un día después se confirmó un incidente de seguridad, y mi homelab había descargado de allí en plena ventana."
+title: "Ansible Galaxy no se cayó: lo desconectaron por un incidente de seguridad"
+description: "Cambié las descargas de sitio para salir del paso y me olvidé del tema. Al día siguiente se supo lo que había detrás, y me tocó averiguar qué me había bajado yo de Galaxy en diciembre."
 date: 2027-01-02
 draft: true
 format: postmortem
 stack: [Ansible, Renovate, GitHub Actions, Kubernetes, cadena de suministro]
 ---
 
-El 27 de diciembre arreglé un error 503 de Ansible Galaxy cambiando de dónde descargo las colecciones.
-Lo traté como lo que parecía: una caída. Al día siguiente, la comunidad de Ansible confirmó un
-incidente de seguridad.
+El 27 de diciembre me encontré con que Ansible Galaxy llevaba horas devolviendo errores 503. Como tenía
+cosas paradas por su culpa, hice que las colecciones se bajaran de GitHub y me olvidé del asunto. Al día
+siguiente, la comunidad de Ansible anunció que aquello no era una avería: habían desconectado Galaxy por
+un incidente de seguridad.
 
-El arreglo seguía siendo bueno. Lo que faltaba era la pregunta importante: **¿qué había descargado yo de
-allí en las semanas anteriores?**
+Entonces caí en lo que no había mirado. Si alguien se había colado en Galaxy, ¿qué me había bajado yo de
+allí durante esas semanas?
 
-## Síntoma
+## Cómo me enteré
 
-El 26 de diciembre, Renovate, que propone las actualizaciones del homelab, abortó dos veces seguidas con
-`external-host-error`. No falló solo la parte de Ansible: un 503 de `galaxy.ansible.com` tumbaba la
-ejecución completa, y esa noche no salió ninguna propuesta.
+El primero en quejarse fue Renovate, la herramienta que me propone las actualizaciones de todo lo que
+tengo en casa. La noche del 26 falló dos veces seguidas. Lo curioso es que solo consultaba en Galaxy dos
+colecciones de Ansible, pero cuando un servidor le responde con un 503 lo deja todo a medias. Así que esa
+noche me quedé sin ninguna actualización, tuviera que ver con Ansible o no.
 
-A la mañana siguiente falló también la imagen que usan mis jobs de CI, que instalaba tres colecciones
-desde Galaxy al construirse.
+A la mañana siguiente tampoco pude generar la imagen de contenedor con la que paso las pruebas
+automáticas del repositorio, porque también instalaba colecciones desde Galaxy.
 
-## Qué pasó en Galaxy
+## Qué ha pasado en Galaxy
 
-![Cronología en dos filas. Galaxy: intrusión el 7 de diciembre según Lava, 503 el 26, incidente confirmado el 28 y vuelta parcial el 30. Mi homelab: imágenes de CI el 13 y el 16, bastión el 23, Renovate falla el 26, arreglo el 27 y comprobación el 31](../img/es/ansible-galaxy-503.png)
+![Cronología de diciembre. En Galaxy: ataque el día 7 según Lava, lo desconectan el 26, aviso oficial el 28 y vuelven las descargas el 30. En mi homelab: las imágenes de CI y el bastión se bajan colecciones entre el 13 y el 23, Renovate falla el 26, me paso a GitHub el 27 y lo comparo todo el 31](../img/es/ansible-galaxy-503.png)
 
-**Lo confirmado por Ansible.** Galaxy quedó fuera de línea el 26 de diciembre. El 28, a las 14:20 UTC, la
-dirección de la comunidad reconoció un incidente de seguridad, con credenciales rotadas y todas las
-sesiones invalidadas. El 30 volvieron las descargas, sin subidas. Dicen haber comparado todos los
-artefactos con copias en disco y checksums, sin indicios de manipulación [1]. A 31 de diciembre no han
-publicado la causa.
+Ansible ha contado lo justo. El 28 reconoció el incidente y explicó que había desconectado la web,
+cambiado las credenciales y cerrado todas las sesiones. El 30 volvió a permitir las descargas, aunque no
+las subidas, después de revisar todo lo que tenía almacenado, y asegura que no ha encontrado nada
+manipulado [1]. Cuando escribo esto, todavía no ha explicado cómo entraron.
 
-**Lo que sostiene Lava Security**, la empresa que dice haber avisado a Red Hat [2]. El 7 de diciembre
-alguien subió varias colecciones preparadas. Al importarlas, Galaxy ejecutaba `ansible-doc` para generar
-la documentación, y `ansible-doc` evalúa código Python de la propia colección. Ese código corría junto a
-credenciales de producción, y su salida acababa en un registro público. Lava cuenta 31 tokens de Galaxy y
-62 de GitHub expuestos.
+Los detalles vienen de Lava Security, la empresa que dice haber dado el aviso [2]. Según su análisis, el
+7 de diciembre alguien subió varias colecciones preparadas para atacar al propio Galaxy. Cada vez que se
+publica una colección, Galaxy genera su documentación con `ansible-doc`, y esa herramienta ejecuta parte
+del código Python que trae la colección. El atacante lo aprovechó para leer las credenciales del servidor,
+que acabaron escritas en un registro que podía ver cualquiera. Lava ha contado 31 tokens de Galaxy y 62 de
+GitHub.
 
-**Lo que comprobó StepSecurity.** Revisó 1.026 versiones publicadas entre el 7 y el 26 de diciembre y no
-encontró cambios maliciosos. También avisa de que no es un visto bueno definitivo [3].
+Queda la duda de si, además, tocó las colecciones de los demás. StepSecurity revisó 1.026 versiones
+publicadas entre el 7 y el 26 de diciembre y no vio nada malicioso, aunque avisa de que con eso no se
+puede descartar del todo [3].
 
-Resumido: robo de credenciales, según Lava; colecciones manipuladas, ninguna conocida. Pero durante 19
-días no hubo ningún aviso, y yo seguí descargando.
+## Qué me había bajado yo
 
-## Cómo me afectó
+Me puse a repasar registros y resultó que en esas fechas había tirado de Galaxy bastante más de lo que
+recordaba:
 
-Lo visible fueron dos ejecuciones de Renovate y un build. Lo que no vi salió al revisar los registros:
-
-| Dónde | Qué descargó de Galaxy | Comprobación |
+| Dónde | Qué me bajé | Qué he podido comprobar |
 |---|---|---|
-| Bastión de administración | Tres colecciones, el 23 de diciembre | Dos, idénticas a git; la tercera ya no existe |
-| Imágenes de CI | Cuatro colecciones en cada una, entre el 11 y el 23 de diciembre | Idénticas a git |
-| Portátil | Nada que siga instalado: su Ansible es de noviembre y viene de PyPI | No aplica |
+| Imágenes de CI | Cuatro colecciones en cada una de las cuatro imágenes que publiqué entre el 11 y el 23 | Todo coincide con GitHub |
+| Bastión | Tres colecciones, el 23 | Dos coinciden; de la tercera ya no tengo copia |
+| Portátil | Nada que siga instalado: su Ansible es de noviembre y viene de PyPI | No hacía falta |
 
-La imagen de CI se construyó siete veces en esos días. Cuatro versiones se publicaron y dos llegaron a
-usarse, hasta el 27. El job que carga las colecciones analiza el repositorio con permiso de solo lectura.
-El bastión me preocupaba más: es la máquina desde la que administro el resto, y tres horas después de
-instalar las colecciones ya había ejecutado código de una de ellas.
+Las imágenes me preocupaban menos, porque el proceso que usa esas colecciones solo puede leer el
+repositorio. El bastión es otra historia: es la máquina desde la que administro todo lo demás, y a las
+tres horas de instalar las colecciones ya había ejecutado código de una de ellas.
 
-## La comprobación
+## Cómo lo comprobé
 
-Volver a descargar de Galaxy no sirve: enseña lo que sirve hoy, no lo que recibí entonces. Comparé las
-copias que conservaba con el tag de cada versión en GitHub, sin ejecutar nada.
+Volver a bajarlas no servía de nada, porque Galaxy me daría lo que tiene ahora y no lo que me dio
+entonces. Lo que hice fue coger las copias que conservaba y compararlas, fichero a fichero, con lo que hay
+en GitHub para esa misma versión.
 
-**En CI**, las cuatro imágenes publicadas seguían en el registro de contenedores. Los 4.266 ficheros de
-colecciones que lleva cada una coinciden con git.
+Con las imágenes fue fácil, porque las cuatro seguían guardadas. Cada una lleva 4.266 ficheros de
+colecciones y no encontré ni una diferencia.
 
-**En el bastión**, dos de tres:
+En el bastión, `ansible.posix` y `community.library_inventory_filtering_v1` también estaban intactas. El
+problema fue `community.general`: el 27 la había actualizado de la 13.4.0 a la 14.1.0 y, al hacerlo, me
+cargué la copia antigua. La nueva está bien, pero de la anterior ya no puedo asegurar nada. Me tranquiliza
+que una de las imágenes se hubiera bajado esa misma versión 18 minutos antes y no tuviera nada raro.
 
-- `ansible.posix` 2.2.2: 205 de 205 ficheros idénticos.
-- `community.library_inventory_filtering_v1` 1.1.5: 65 de 65.
-- `community.general` 13.4.0: **no lo puedo demostrar**. El 27 la sustituí por la 14.1.0, que sí coincide
-  con su tag, y la copia anterior desapareció. Queda una prueba indirecta: la CI había descargado esa
-  misma versión 18 minutos antes, y su copia está intacta.
+Si quieres hacer lo mismo, ten en cuenta que Galaxy añade a cada colección un par de manifiestos que no
+están en GitHub. Esos te van a salir siempre como diferencia.
 
-Fuera de la comparación quedan los manifiestos y metadatos que añade Galaxy y la caché de Python, que se
-creó en mi máquina.
+## Qué he cambiado
 
-No he encontrado nada sospechoso. No es lo mismo que haberlo descartado todo.
+Lo primero fue quitar Galaxy de los dos sitios que fallaban: Renovate mira ahora las versiones en GitHub y
+la imagen instala las colecciones desde allí. Lo hice solo para quitarme el error de encima, pero de
+rebote dejé de usar la imagen antigua un día antes de que se supiera nada.
 
-## Arreglo
+Con eso arreglé la avería, pero quedaba lo más importante. Yo estaba tranquilo porque tenía las versiones
+fijadas y daba por hecho que, si pedía la 13.4.0, siempre recibiría lo mismo. Pues no. Uno de los
+mantenedores de `community.general` explicó en el foro que, desde mayo como mínimo, se puede volver a
+subir a Galaxy una versión ya publicada y sustituir la que había [4]. En GitHub pasa algo parecido, porque
+las etiquetas también se pueden mover.
 
-Primero, la disponibilidad. Renovate consulta ahora las versiones en los tags de GitHub, y la imagen de
-CI instala desde ahí. Los dos cambios se fusionaron la mañana del 27, unas 33 horas antes del aviso
-oficial, así que retiraron por casualidad la imagen que luego tuve que comprobar.
-
-Eso cambia de proveedor, pero no resuelve el problema de fondo. Yo tenía las versiones fijadas:
-
-```text
-community.general:==13.4.0
-```
-
-Parece una garantía y no lo es. **Fija el número, no el contenido.** Un mantenedor de `community.general`
-explicó en el foro que, al menos desde mayo, Galaxy permite volver a subir una versión ya publicada y
-reemplazarla [4]. Un tag de git también se puede mover. Lo que identifica el contenido es el commit:
+Lo que no cambia es el commit, así que es mejor apuntar directamente a él:
 
 ```yaml
 collections:
@@ -104,27 +98,27 @@ collections:
     version: e98d9a0756458be1ac710988498000973889075c  # 2.2.2
 ```
 
-Es lo que ya hago con las imágenes de contenedor, fijadas por digest. Con Ansible no lo había hecho. El
-bastión todavía instala por número de versión, y es lo siguiente que cambia.
+Con las imágenes de contenedor llevo tiempo haciéndolo, porque las fijo por su digest. Con Ansible ni me
+lo había planteado.
 
-## Si usas Galaxy
+## Si tú también usas Galaxy
 
-- Busca qué instalaste entre el 7 y el 26 de diciembre: registros de CI, imágenes y máquinas de
-  administración.
-- Compara esas copias con el repositorio de cada colección **antes** de actualizarlas.
-- Si alguna vez entraste en Galaxy con GitHub, revisa las aplicaciones autorizadas en tu cuenta.
-- Si publicas colecciones, tu token anterior ya no vale: hay que generar otro.
+- Mira qué te bajaste entre el 7 y el 26 de diciembre, y no te quedes solo en tu equipo: repasa también
+  las imágenes y los servidores desde los que lanzas Ansible.
+- Compáralo con GitHub antes de actualizar nada, o te pasará como a mí.
+- Si alguna vez entraste en Galaxy con tu cuenta de GitHub, revisa en los ajustes qué aplicaciones tienes
+  autorizadas.
+- Si publicas colecciones, tendrás que generar otro token, porque han anulado todos los que había.
 
-## Lecciones
+## Con qué me quedo
 
-- **Una caída de un proveedor de código también es una pregunta de seguridad.** Rodearla está bien.
-  Después toca mirar qué se descargó de allí y cuándo.
-- **Actualizar borra pruebas.** En el bastión, al subir de versión, perdí la copia que me habría dado la
-  respuesta. En CI la conservaba, porque cada imagen queda guardada con su digest.
-- **La misma dependencia no pesa igual en todas partes.** En un job de solo lectura es una molestia; en
-  la máquina que administra las demás, no.
-- **Un registro no debería tumbar todo lo demás.** Renovate dejó de revisar decenas de aplicaciones por
-  dos colecciones de Ansible.
+La próxima vez que se caiga un sitio del que me bajo código, además de buscar una alternativa miraré qué
+me he traído de allí últimamente. Se tarda poco, y esta vez no lo hice hasta cuatro días después.
+
+También me ha quedado claro que al actualizar se pierde el rastro de lo que había. En las imágenes pude
+comprobarlo todo porque guardo las antiguas; en el bastión, no.
+
+Y no tiene mucho sentido que dos colecciones de Ansible me dejen sin las actualizaciones de todo lo demás.
 
 ## Fuentes
 
