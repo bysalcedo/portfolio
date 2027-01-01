@@ -97,12 +97,90 @@
   const buttons = [...bar.querySelectorAll('[data-filter]')];
   const cards = [...document.querySelectorAll('[data-kind]')];
   const status = bar.querySelector('[data-filter-status]');
+  const root = document.documentElement;
+  let current = 0;
   bar.addEventListener('click', (ev) => {
     const btn = ev.target.closest('[data-filter]');
     if (!btn) return;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    const kind = btn.dataset.filter;
-    cards.forEach((c) => { c.hidden = Boolean(kind) && c.dataset.kind !== kind; });
-    status.textContent = status.dataset.filterStatus.replace('{n}', String(cards.filter((c) => !c.hidden).length));
+    const apply = () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const kind = btn.dataset.filter;
+      cards.forEach((c) => { c.hidden = Boolean(kind) && c.dataset.kind !== kind; });
+      status.textContent = status.dataset.filterStatus.replace('{n}', String(cards.filter((c) => !c.hidden).length));
+    };
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+    // Cada tarjeta lleva nombre solo mientras dura: las que se quedan viajan a su nuevo sitio. La pagina
+    // queda fuera de la captura, porque lo capturado no recibe clics y se perderian los seguidos.
+    root.style.viewTransitionName = 'none';
+    const turn = ++current;
+    cards.forEach((c, i) => { c.style.viewTransitionName = `case-${i}`; });
+    const vt = document.startViewTransition(apply);
+    vt.ready.catch(() => {});
+    vt.finished.finally(() => { if (turn === current) [root, ...cards].forEach((el) => { el.style.viewTransitionName = ''; }); });
+  });
+})();
+
+// Foco de luz de las tarjetas: posicion del puntero respecto a cada una, una vez por fotograma.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.cards').forEach((grid) => {
+    const cards = [...grid.querySelectorAll('.card')];
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    grid.addEventListener('pointermove', (ev) => {
+      x = ev.clientX;
+      y = ev.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rects = cards.map((c) => c.getBoundingClientRect());
+        cards.forEach((c, i) => {
+          c.style.setProperty('--mx', `${Math.round(x - rects[i].left)}px`);
+          c.style.setProperty('--my', `${Math.round(y - rects[i].top)}px`);
+        });
+        grid.classList.add('is-lit');
+      });
+    });
+  });
+})();
+
+// Indice del articulo: marca el apartado que se esta leyendo.
+(() => {
+  const links = [...document.querySelectorAll('[data-toc] a')];
+  const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  if (!links.length || heads.includes(null)) return;
+  let frame = 0;
+  const mark = () => {
+    frame = 0;
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const at = end ? heads.length - 1 : Math.max(0, heads.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * 0.3));
+    links.forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+  };
+  addEventListener('scroll', () => { frame ||= requestAnimationFrame(mark); }, { passive: true });
+  mark();
+})();
+
+// Cifras de la portada: cuentan hasta su valor al aparecer. El valor ya esta en el HTML; si se ven
+// nada mas cargar no se tocan, para que no salten.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      const text = e.target.textContent;
+      const goal = parseInt(text, 10);
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, Math.max(0, now - t0) / 900);
+        e.target.textContent = p < 1 ? text.replace(/^\d+/, String(Math.round(goal * (1 - (1 - p) ** 3)))) : text;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+  });
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    if (parseInt(el.textContent, 10) > 0 && el.getBoundingClientRect().top > innerHeight) io.observe(el);
   });
 })();

@@ -53,6 +53,20 @@ Un solo acento. El relleno menta se reserva para la acción principal, el filtro
 - `LiveTerm`: datos reales del cluster. No convertirla en decoración ni simular la respuesta.
 - `Close`: contacto en todas las páginas. Solo los enlaces tienen aspecto de enlace.
 
+## Movimiento
+
+Ideas tomadas de React Bits, Aceternity UI, Motion Primitives, Cult UI y Animate UI, escritas aquí en CSS y JS
+propios. Son bibliotecas de React: no se instalan. React Bits prohíbe además redistribuir sus componentes,
+incluso portados, y este repo es público: no copiar su código.
+
+- Foco de luz en las tarjetas, solo con ratón.
+- Filtro de casos y cambio de página con View Transitions.
+- Progreso de lectura y apartado activo en el índice de los artículos.
+- Líneas de los tres hosts a Ebro: se dibujan una vez, pasan dos pulsos y se paran.
+- Cifras de la portada que cuentan al aparecer, y trazo del CV que se rellena al bajar.
+
+Un efecto nuevo tiene que orientar o explicar algo. Nada de fondos WebGL, texto que se descifra ni cursores propios.
+
 ## Accesibilidad y límites técnicos
 
 - Controles de 24 px como mínimo; 44 px en menú, botones y filtros.
