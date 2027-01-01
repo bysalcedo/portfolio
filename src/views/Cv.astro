@@ -81,6 +81,14 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
   .path .is-now::before { background: var(--accent); }
   .path li::after { content: ''; position: absolute; left: calc(-2.25rem + 0.5rem - 1px); top: 1.35rem; bottom: -2.35rem; width: 2px; background: var(--deep); }
   .path li:last-child::after { bottom: 0; background: linear-gradient(var(--deep), transparent); }
+  /* El trazo se rellena al bajar, donde el navegador lo admite; si no, sale entero.
+     Sin el atajo `animation`, por lo mismo que .progress en global.css. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .path li::after { background: linear-gradient(var(--accent), var(--deep)); transform-origin: top; animation-name: trace; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 60% cover 55%; }
+      @keyframes trace { from { transform: scaleY(0.08); } }
+    }
+  }
   .path h3 { font-size: 1.25rem; margin: 0.35rem 0 0.6rem; }
   .path h3 > span:not(.tag) { color: var(--accent); }
 

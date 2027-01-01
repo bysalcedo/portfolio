@@ -43,7 +43,8 @@ const schema = {
 };
 ---
 <Base lang={lang} section={kind} title={title} description={description} alt={alt} type="article" canonicalPath={canonicalPath} schema={schema} published={date} modified={updated} image={image} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }, { name: title, path: canonicalPath ?? Astro.url.pathname }]}>
-  <article class="page wrap" lang={entry.lang}>
+  <article class="page wrap reading" lang={entry.lang}>
+    <div class="progress" aria-hidden="true"></div>
     <header class="page-head">
       <p class="eyebrow" data-reveal>{label}</p>
       <h1 class="display" data-reveal style="--i:1">{title}</h1>
@@ -62,7 +63,7 @@ const schema = {
         </dl>
         {stack.length > 0 && <dl><dt>Stack</dt><dd>{stack.join(' · ')}</dd></dl>}
         {toc.length > 2 && (
-          <nav class="toc" aria-labelledby="toc-title">
+          <nav class="toc" data-toc aria-labelledby="toc-title">
             <p class="eyebrow" id="toc-title" lang={lang}>{t(lang, 'post.toc')}</p>
             <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
           </nav>
