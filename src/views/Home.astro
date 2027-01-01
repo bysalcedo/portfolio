@@ -61,17 +61,31 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
         {stack.map((g) => (
           <div>
             <dt class="eyebrow">{g.group}</dt>
-            <dd>{g.items.join(' · ')}</dd>
+            <dd><ul class="stack-items">{g.items.map((x) => <li>{x}</li>)}</ul></dd>
           </div>
         ))}
       </dl>
     </div>
   </section>
 
+  <section class="section" aria-labelledby="cases-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="section-num" aria-hidden="true">01</p>
+          <h2 id="cases-title" class="display">{t(lang, 'cases.title')}</h2>
+        </div>
+        <p>{t(lang, 'cases.intro')}</p>
+      </header>
+      <CaseCards lang={lang} items={featured} />
+      <p class="cases-all"><a class="button ghost" href={r.cases}>{t(lang, 'cases.all')} ({cases.length})</a></p>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="now-title">
     <div class="wrap split">
       <header>
-        <p class="section-num" aria-hidden="true">01</p>
+        <p class="section-num" aria-hidden="true">02</p>
         <h2 id="now-title" class="display">{t(lang, 'now.title')}</h2>
         <p class="eyebrow soft-eyebrow">{t(lang, 'now.updated')}</p>
       </header>
@@ -83,20 +97,6 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
           </div>
         ))}
       </dl>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="cases-title">
-    <div class="wrap">
-      <header class="section-head">
-        <div>
-          <p class="section-num" aria-hidden="true">02</p>
-          <h2 id="cases-title" class="display">{t(lang, 'cases.title')}</h2>
-        </div>
-        <p>{t(lang, 'cases.intro')}</p>
-      </header>
-      <CaseCards lang={lang} items={featured} />
-      <p class="cases-all"><a class="button ghost" href={r.cases}>{t(lang, 'cases.all')} ({cases.length})</a></p>
     </div>
   </section>
 
@@ -184,6 +184,9 @@ const mail = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cont
   .stack-band { background: var(--field); border-top: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3rem); }
   .stack-band dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 3rem); }
   .stack-band dd { margin-top: 0.6rem; font-size: var(--step-small); line-height: 1.7; color: var(--soft); }
+  .stack-items { display: flex; flex-wrap: wrap; }
+  .stack-items li { white-space: nowrap; }
+  .stack-items li:not(:last-child)::after { content: '·'; margin-inline: 0.45em; color: var(--mid); }
   @media (max-width: 60rem) { .stack-band dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 30rem) { .stack-band dl { grid-template-columns: 1fr; } }
 

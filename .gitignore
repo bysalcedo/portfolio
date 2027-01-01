@@ -6,3 +6,7 @@ dist-preview/
 assets/
 .taste-skill/
 .wrangler/
+# Superdesign: solo se versiona el design system; lo demás es contexto y borradores regenerables.
+.superdesign/*
+!.superdesign/design-system.md
+.claude/settings.local.json

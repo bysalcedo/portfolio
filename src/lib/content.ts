@@ -29,6 +29,15 @@ export function readingMinutes(entry: { body?: string }): number {
   return Math.max(1, Math.round(words / 220));
 }
 
+// Las mas parecidas: puntua el mismo tema y cada tecnologia en comun; a igualdad, el orden del indice.
+export function related<K extends Kind>(entry: Entry<Kind>, all: Entry<K>[], n: number): Entry<K>[] {
+  const kindOf = (e: Entry<Kind>) => ('kind' in e.data ? e.data.kind : undefined);
+  const stack = new Set<string>(entry.data.stack);
+  const score = (e: Entry<Kind>) =>
+    e.data.stack.filter((s: string) => stack.has(s)).length + (kindOf(e) && kindOf(e) === kindOf(entry) ? 2 : 0);
+  return all.filter((e) => e.slug !== entry.slug).sort((a, b) => score(b) - score(a)).slice(0, n);
+}
+
 export async function staticPaths(kind: Kind, lang: Lang) {
   const mine = await entries(kind, lang);
   const other = await entries(kind, lang === 'es' ? 'en' : 'es');

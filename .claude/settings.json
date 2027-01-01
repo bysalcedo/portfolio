@@ -1,0 +1,5 @@
+{
+  "env": {
+    "SUPERDESIGN_TELEMETRY_DISABLED": "1"
+  }
+}

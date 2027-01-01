@@ -89,3 +89,20 @@
   }, { threshold: 0.2 });
   io.observe(term);
 })();
+
+// Indice de casos: filtro por tema. Sin JS no se ve (html.js en global.css) y salen todos.
+(() => {
+  const bar = document.querySelector('[data-filters]');
+  if (!bar) return;
+  const buttons = [...bar.querySelectorAll('[data-filter]')];
+  const cards = [...document.querySelectorAll('[data-kind]')];
+  const status = bar.querySelector('[data-filter-status]');
+  bar.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-filter]');
+    if (!btn) return;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const kind = btn.dataset.filter;
+    cards.forEach((c) => { c.hidden = Boolean(kind) && c.dataset.kind !== kind; });
+    status.textContent = status.dataset.filterStatus.replace('{n}', String(cards.filter((c) => !c.hidden).length));
+  });
+})();

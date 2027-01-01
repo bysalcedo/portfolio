@@ -16,7 +16,9 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
       <p class="soft">{cv.location}</p>
     </header>
 
-    <h2>{t(lang, 'cv.path')}</h2>
+    <section class="row" aria-labelledby="path-title">
+      <h2 id="path-title">{t(lang, 'cv.path')}</h2>
+      <div>
     <ol class="path">
       {cv.jobs.map((j) => (
         <li class={j.to ? undefined : 'is-now'}>
@@ -26,12 +28,18 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
         </li>
       ))}
     </ol>
+      </div>
+    </section>
 
-    <h2>{t(lang, 'cv.home')}</h2>
+    <section class="row" aria-labelledby="home-title">
+      <h2 id="home-title">{t(lang, 'cv.home')}</h2>
+      <div>
     <p>{cv.home}</p>
     <p><a class="link" href={routes[lang].cases}>{t(lang, 'cv.cases')}</a></p>
+      </div>
+    </section>
 
-    <section class="skills" aria-labelledby="skills-title">
+    <section class="row skills" aria-labelledby="skills-title">
       <h2 id="skills-title">{t(lang, 'cv.skills')}</h2>
       <dl>
         {cv.skills.map((s) => (
@@ -43,19 +51,28 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
       </dl>
     </section>
 
-    <h2>{t(lang, 'cv.education')}</h2>
+    <section class="row" aria-labelledby="edu-title">
+      <h2 id="edu-title">{t(lang, 'cv.education')}</h2>
+      <div>
     <ul class="plain">{cv.education.map((e) => <li>{e}</li>)}</ul>
     <p class="soft">{cv.languages}</p>
+      </div>
+    </section>
 
     <p class="full"><a class="button" href={full}>{t(lang, 'cv.full')}</a></p>
   </div>
 </Base>
 
 <style>
-  .cv > * { max-width: 52rem; }
-  .cv .lead { font-size: var(--step-statement); line-height: 1.25; color: var(--soft); margin-top: 0.5rem; }
+  .cv .lead { font-size: var(--step-statement); line-height: 1.25; color: var(--soft); margin: 1.25rem 0 0.5rem; }
   .cv-name { font-family: var(--font-display); font-weight: 400; font-size: var(--step-head); line-height: 0.95; letter-spacing: -0.03em; }
-  .cv h2 { font-size: var(--step-statement); margin: 3rem 0 1rem; }
+  /* Titulo a la izquierda y contenido a la derecha, como en la portada. */
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 1.25rem clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(2rem, 4vw, 3.25rem); border-top: 1px solid var(--line); }
+  .cv header { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .cv h2 { font-size: var(--step-statement); }
+  .row > div > p { max-width: 42rem; }
+  .row > div > p + p { margin-top: 1rem; }
+  @media (max-width: 52rem) { .row { grid-template-columns: minmax(0, 1fr); } }
   /* Linea de tiempo: el trazo con bolas del emblema; la rellena es el puesto actual. */
   .path { position: relative; padding-left: 2.25rem; }
   .path li { position: relative; }
@@ -70,13 +87,12 @@ const full = `mailto:${contact.email}?subject=${encodeURIComponent(t(lang, 'cv.f
   .plain { list-style: none; padding: 0; }
   .plain li + li { margin-top: 0.35rem; }
 
-  .skills { margin: 3.5rem 0; padding: clamp(1.25rem, 3vw, 2.5rem); background: var(--field); }
-  .skills h2 { margin-top: 0; color: var(--accent); }
-  .skills dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem var(--gutter); margin: 0; }
+  .skills dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem var(--gutter); margin: 0; }
   .skills dt { font-weight: 700; margin-bottom: 0.5rem; }
   .skills dd { margin: 0; }
   .skills ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .skills li { font-size: var(--step-small); background: var(--deep); color: var(--ink); padding: 0.2em 0.6em; }
+  .skills li { font-size: var(--step-small); background: var(--field); border: 1px solid var(--line); color: var(--ink); padding: 0.2em 0.6em; }
 
-  .full { margin-top: 3rem; }
+  .path li > p:last-child { max-width: 42rem; }
+  .full { margin-top: 1rem; }
 </style>

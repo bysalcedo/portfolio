@@ -8,7 +8,7 @@ const { lang, items } = Astro.props;
 ---
 <div class="cards">
   {items.map((e) => (
-    <a class="card" href={`${routes[lang].cases}${e.slug}/`}>
+    <a class="card" data-kind={e.data.kind} href={`${routes[lang].cases}${e.slug}/`}>
       <KindIcon kind={e.data.kind} class="kind-icon" />
       <span class="meta eyebrow"><span>{e.data.kind}</span><span class="nums">{year(e.data.date)}</span></span>
       <h3>{e.data.title}{e.data.draft && <span class="tag">{t(lang, 'draft')}</span>}{e.fallback && <span class="tag" lang="es">ES</span>}</h3>

@@ -8,15 +8,23 @@ import { entries } from '../lib/content';
 interface Props { lang: Lang; kind: 'cases' | 'blog' }
 const { lang, kind } = Astro.props;
 const cases = kind === 'cases' ? await entries('cases', lang) : [];
+// Temas con su numero de casos, de mas a menos.
+const kinds = [...cases.reduce((m, e) => m.set(e.data.kind, (m.get(e.data.kind) ?? 0) + 1), new Map<string, number>())].sort((a, b) => b[1] - a[1]);
 const posts = kind === 'blog' ? await entries('blog', lang) : [];
 ---
 <Base lang={lang} section={kind} title={t(lang, `${kind}.metaTitle`)} description={t(lang, `${kind}.intro`)} alt={routes[otherLang(lang)][kind]} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }]}>
   <div class="page wrap">
     <header class="page-head">
-      <p class="section-num" aria-hidden="true">{kind === 'cases' ? '02' : '03'}</p>
       <h1 class="display" data-reveal style="--i:1">{t(lang, `${kind}.title`)}</h1>
       <p data-reveal style="--i:2">{t(lang, `${kind}.intro`)}</p>
     </header>
+    {kind === 'cases' && (
+      <div class="filters" role="group" aria-label={t(lang, 'cases.filter')} data-filters>
+        <button type="button" aria-pressed="true" data-filter="">{t(lang, 'cases.filterAll')} <span class="nums">{cases.length}</span></button>
+        {kinds.map(([k, n]) => <button type="button" aria-pressed="false" data-filter={k}>{k} <span class="nums">{n}</span></button>)}
+        <p class="sr-only" role="status" data-filter-status={t(lang, 'cases.count')}></p>
+      </div>
+    )}
     {kind === 'cases' ? <CaseCards lang={lang} items={cases} /> : <PostRows lang={lang} items={posts} />}
   </div>
 </Base>
