@@ -1,8 +1,10 @@
 ---
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import CaseCards from '../components/CaseCards.astro';
+import PostRows from '../components/PostRows.astro';
 import { formatDate, otherLang, routes, t, type Lang } from '../i18n/ui';
-import { readingMinutes, type Entry } from '../lib/content';
+import { entries, readingMinutes, related, type Entry } from '../lib/content';
 import { ogPath } from '../lib/og';
 
 interface Props {
@@ -13,7 +15,8 @@ interface Props {
   hasAlt: boolean;
 }
 const { lang, kind, entry, hasAlt } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
 const { title, description, date, updated, stack, draft } = entry.data;
 const result = 'result' in entry.data ? entry.data.result : undefined;
 const label = 'kind' in entry.data ? entry.data.kind : t(lang, entry.data.format === 'articulo' ? 'blog.articulo' : 'blog.postmortem');
@@ -23,6 +26,8 @@ const alt = hasAlt && !entry.fallback ? otherPath : null;
 const canonicalPath = entry.fallback ? otherPath : undefined;
 const url = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 const image = ogPath(lang, kind, entry.slug);
+const moreCases = kind === 'cases' ? related(entry, await entries('cases', lang), 3) : [];
+const morePosts = kind === 'blog' ? related(entry, await entries('blog', lang), 3) : [];
 const schema = {
   '@type': kind === 'blog' ? 'BlogPosting' : 'Article',
   headline: title,
@@ -56,8 +61,18 @@ const schema = {
           <dd class="nums">{readingMinutes(entry)} min</dd>
         </dl>
         {stack.length > 0 && <dl><dt>Stack</dt><dd>{stack.join(' · ')}</dd></dl>}
-        <a class="more" href={routes[lang][kind]}>{t(lang, 'post.back')}</a>
+        {toc.length > 2 && (
+          <nav class="toc" aria-labelledby="toc-title">
+            <p class="eyebrow" id="toc-title" lang={lang}>{t(lang, 'post.toc')}</p>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <a class="more back" href={routes[lang][kind]} lang={lang}>{t(lang, 'post.back')}</a>
       </aside>
     </div>
   </article>
+  <section class="wrap related" aria-labelledby="related-title">
+    <h2 id="related-title" class="display">{t(lang, kind === 'cases' ? 'cases.related' : 'post.related')}</h2>
+    {kind === 'cases' ? <CaseCards lang={lang} items={moreCases} /> : <PostRows lang={lang} items={morePosts} />}
+  </section>
 </Base>
