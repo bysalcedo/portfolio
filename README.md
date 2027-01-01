@@ -40,6 +40,10 @@ Los logos de los perfiles están en `src/components/BrandIcon.astro` (Simple Ico
 de cada entrada se genera en el build (`src/lib/og.ts`); `public/og.png`, la general, se hace a mano con
 el mismo estilo que el hero.
 
+Las reglas de diseño están en `.superdesign/design-system.md`. La skill de
+[Superdesign](https://github.com/superdesigndev/superdesign-skill) va copiada en `.claude/skills/superdesign`, con la
+CLI fijada, para explorar variantes desde Claude Code (`/superdesign`); generar borradores pide cuenta y gasta créditos.
+
 ## Despliegue
 
 `main` solo admite cambios por PR, con el check `build` en verde. CI (`.github/workflows/ci.yml`)
