@@ -2,7 +2,7 @@
 title: "Atlas: the trips in my Immich library on a 3D globe"
 description: "I wanted to see my photos by trip without sorting them by hand. The hard part was not drawing the globe, but working out where a trip starts when almost half the photos don't say where they were taken."
 date: 2027-01-02
-draft: true
+draft: false
 format: articulo
 stack: [Immich, TypeScript, Node.js, three.js, D3, Docker]
 ---

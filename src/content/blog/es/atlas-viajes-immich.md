@@ -2,7 +2,7 @@
 title: "Atlas: los viajes de mi biblioteca de Immich en un globo 3D"
 description: "Quería ver mis fotos por viajes sin tener que ordenarlas a mano. Lo difícil no fue dibujar el globo, sino averiguar dónde empieza un viaje cuando casi la mitad de las fotos no dice dónde se hizo."
 date: 2027-01-02
-draft: true
+draft: false
 format: articulo
 stack: [Immich, TypeScript, Node.js, three.js, D3, Docker]
 ---
