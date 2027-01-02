@@ -14,6 +14,7 @@ npm run dev                     # los borradores (draft: true) se ven en dev
 npm run check                   # tipos y plantillas de Astro
 SHOW_DRAFTS=1 npm run build     # build local con borradores, para revisarlos
 npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZE_DENYLIST (src, public y dist)
+npm run check:seo               # tras el build: sitemap, canonical, hreflang, JSON-LD, tarjetas de X y robots.txt
 ```
 
 ## Contenido
@@ -26,6 +27,7 @@ npm run sanitize                # IPs, MACs, UUIDs, hostnames internos y SANITIZ
 | Diagramas de los postmortems, uno por idioma | `src/content/blog/img/{es,en}/<slug>.png` |
 | Portadas y diagramas para dev.to | `public/img/devto/` |
 | Textos de la interfaz | `src/i18n/ui.ts` |
+| Borradores de hilos de X (no se publican) | `docs/blog-to-thread.md`, `docs/threads/` |
 | `/agentes/` y `/agents.json` (contacto, contenido y normas para agentes de IA) | `src/lib/agents.ts` |
 | `/llms.txt`: el resumen es fijo; casos y artículos salen del contenido | `src/pages/llms.txt.ts` |
 | Privacidad y aviso legal (fecha al final; revisarla si cambia el hosting o la analítica) | `src/views/Privacy.astro` |

@@ -1,6 +1,7 @@
 ---
 title: "Atlas: the trips in my Immich library on a 3D globe"
 description: "I wanted to see my photos by trip without sorting them by hand. The hard part was not drawing the globe, but working out where a trip starts when almost half the photos don't say where they were taken."
+seoDescription: "I wanted to see my Immich photos by trip without sorting them by hand. How I built Atlas, a 3D globe that works out where each trip begins."
 date: 2027-01-02
 draft: false
 format: articulo

@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CaseCards from '../components/CaseCards.astro';
 import PostRows from '../components/PostRows.astro';
-import { formatDate, otherLang, routes, t, type Lang } from '../i18n/ui';
+import { contact, formatDate, otherLang, routes, t, type Lang } from '../i18n/ui';
 import { entries, readingMinutes, related, type Entry } from '../lib/content';
 import { ogPath } from '../lib/og';
 
@@ -17,7 +17,7 @@ interface Props {
 const { lang, kind, entry, hasAlt } = Astro.props;
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
-const { title, description, date, updated, stack, draft } = entry.data;
+const { title, description, seoDescription, date, updated, stack, draft } = entry.data;
 const result = 'result' in entry.data ? entry.data.result : undefined;
 const label = 'kind' in entry.data ? entry.data.kind : t(lang, entry.data.format === 'articulo' ? 'blog.articulo' : 'blog.postmortem');
 const otherPath = `${routes[otherLang(lang)][kind]}${entry.slug}/`;
@@ -28,6 +28,17 @@ const url = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 const image = ogPath(lang, kind, entry.slug);
 const moreCases = kind === 'cases' ? related(entry, await entries('cases', lang), 3) : [];
 const morePosts = kind === 'blog' ? related(entry, await entries('blog', lang), 3) : [];
+// Cruce blog <-> casos: solo entradas que comparten al menos una tecnologia del stack.
+const cross = <T extends { data: { stack: string[] } }>(stack: string[], all: T[], n: number): T[] =>
+  all
+    .map((e, i) => ({ e, i, score: e.data.stack.filter((s) => stack.includes(s)).length }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score || a.i - b.i)
+    .slice(0, n)
+    .map((x) => x.e);
+const crossCases = kind === 'blog' ? cross(stack, await entries('cases', lang), 2) : [];
+const crossPosts = kind === 'cases' ? cross(stack, await entries('blog', lang), 2) : [];
+const shareUrl = 'https://x.com/intent/post?' + new URLSearchParams({ text: title, url }).toString();
 const schema = {
   '@type': kind === 'blog' ? 'BlogPosting' : 'Article',
   headline: title,
@@ -38,11 +49,11 @@ const schema = {
   url,
   mainEntityOfPage: url,
   image: new URL(image, Astro.site).href,
-  author: { '@type': 'Person', '@id': 'https://bysalcedo.com/#person', name: 'Daniel Salcedo', url: 'https://bysalcedo.com/' },
+  author: { '@type': 'Person', '@id': 'https://bysalcedo.com/#person', name: 'Daniel Salcedo Rodríguez', url: 'https://bysalcedo.com/' },
   keywords: stack.join(', '),
 };
 ---
-<Base lang={lang} section={kind} title={title} description={description} alt={alt} type="article" canonicalPath={canonicalPath} schema={schema} published={date} modified={updated} image={image} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }, { name: title, path: canonicalPath ?? Astro.url.pathname }]}>
+<Base lang={lang} section={kind} title={title} description={seoDescription ?? description} alt={alt} type="article" canonicalPath={canonicalPath} schema={schema} published={date} modified={updated} image={image} crumbs={[{ name: t(lang, `${kind}.title`), path: routes[lang][kind] }, { name: title, path: canonicalPath ?? Astro.url.pathname }]}>
   <article class="page wrap reading" lang={entry.lang}>
     <div class="progress" aria-hidden="true"></div>
     <header class="page-head">
@@ -71,9 +82,31 @@ const schema = {
         <a class="more back" href={routes[lang][kind]} lang={lang}>{t(lang, 'post.back')}</a>
       </aside>
     </div>
+    <div class="share">
+      <p>
+        {t(lang, 'share.note')}
+        {' '}
+        <a class="link" href={contact.x} rel="me">{t(lang, 'share.follow')}</a>
+      </p>
+      <a class="link" href={shareUrl} rel="noopener" target="_blank">
+        {t(lang, 'share.post')}
+      </a>
+    </div>
   </article>
   <section class="wrap related" aria-labelledby="related-title">
     <h2 id="related-title" class="display">{t(lang, kind === 'cases' ? 'cases.related' : 'post.related')}</h2>
     {kind === 'cases' ? <CaseCards lang={lang} items={moreCases} /> : <PostRows lang={lang} items={morePosts} />}
   </section>
+  {crossCases.length > 0 && (
+    <section class="wrap related" aria-labelledby="related-cross-title">
+      <h2 id="related-cross-title" class="display">{t(lang, 'cases.related')}</h2>
+      <CaseCards lang={lang} items={crossCases} />
+    </section>
+  )}
+  {crossPosts.length > 0 && (
+    <section class="wrap related" aria-labelledby="related-cross-title">
+      <h2 id="related-cross-title" class="display">{t(lang, 'blog.related')}</h2>
+      <PostRows lang={lang} items={crossPosts} />
+    </section>
+  )}
 </Base>

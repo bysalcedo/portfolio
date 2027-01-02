@@ -1,6 +1,7 @@
 ---
 title: "Ansible Galaxy no se cayó: lo desconectaron por un incidente de seguridad"
 description: "Cambié las descargas de sitio para salir del paso y me olvidé del tema. Al día siguiente se supo lo que había detrás, y me tocó averiguar qué me había bajado yo de Galaxy en diciembre."
+seoDescription: "Cambié de dónde descargaba Ansible para salir del paso. Al día siguiente supe que Galaxy se había desconectado por un incidente de seguridad."
 date: 2026-12-31
 draft: false
 format: postmortem

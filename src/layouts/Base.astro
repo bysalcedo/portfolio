@@ -43,15 +43,15 @@ const r = routes[lang];
 const person = {
   '@type': 'Person',
   '@id': 'https://bysalcedo.com/#person',
-  name: 'Daniel Salcedo',
+  name: fullName,
   givenName: 'Daniel',
   familyName: 'Salcedo Rodríguez',
-  alternateName: fullName,
+  alternateName: ['Daniel Salcedo', 'bySalcedo', '@bysalcedolab'],
   jobTitle: lang === 'es' ? 'Technical Lead y arquitecto multicloud' : 'Technical Lead and Multicloud Architect',
   description: t(lang, 'site.description'),
   worksFor: { '@type': 'Organization', name: 'Minsait', parentOrganization: { '@type': 'Organization', name: 'Indra' } },
   alumniOf: { '@type': 'EducationalOrganization', name: 'IES Alisal', address: { '@type': 'PostalAddress', addressLocality: 'Santander', addressCountry: 'ES' } },
-  knowsAbout: ['Cloud computing', 'Kubernetes', 'Terraform', 'Microsoft Azure', 'Amazon Web Services', 'Google Cloud', 'Oracle Cloud Infrastructure', 'GitOps', 'Argo CD', 'Platform engineering', 'Site reliability engineering'],
+  knowsAbout: ['Cloud computing', 'Kubernetes', 'Terraform', 'Microsoft Azure', 'Amazon Web Services', 'Google Cloud', 'Oracle Cloud Infrastructure', 'GitOps', 'Argo CD', 'Platform engineering', 'Site reliability engineering', 'Cybersecurity'],
   address: { '@type': 'PostalAddress', addressRegion: 'Cantabria', addressCountry: 'ES' },
   url: 'https://bysalcedo.com/',
   sameAs: [contact.linkedin, contact.github, contact.devto, contact.x],
@@ -59,8 +59,8 @@ const person = {
 const website = {
   '@type': 'WebSite',
   '@id': 'https://bysalcedo.com/#website',
-  name: 'Daniel Salcedo',
-  alternateName: 'bySalcedo',
+  name: fullName,
+  alternateName: ['Daniel Salcedo', 'bySalcedo'],
   url: 'https://bysalcedo.com/',
   inLanguage: ['es', 'en'],
   publisher: { '@id': person['@id'] },
@@ -106,7 +106,7 @@ const graph = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Daniel Salcedo" href={r.rss} />
     <meta name="theme-color" content="#070D0A" />
-    <meta property="og:site_name" content="Daniel Salcedo" />
+    <meta property="og:site_name" content={fullName} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -120,6 +120,8 @@ const graph = {
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@bysalcedolab" />
+    <meta name="twitter:creator" content="@bysalcedolab" />
     <script is:inline src="/js/boot.js"></script>
     <script is:inline src="/js/site.js" defer></script>
     <script type="application/ld+json" set:html={JSON.stringify(graph)} />
