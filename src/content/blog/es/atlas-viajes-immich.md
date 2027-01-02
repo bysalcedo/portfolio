@@ -1,6 +1,7 @@
 ---
 title: "Atlas: los viajes de mi biblioteca de Immich en un globo 3D"
 description: "Quería ver mis fotos por viajes sin tener que ordenarlas a mano. Lo difícil no fue dibujar el globo, sino averiguar dónde empieza un viaje cuando casi la mitad de las fotos no dice dónde se hizo."
+seoDescription: "Quería ver mis fotos de Immich por viajes sin ordenarlas a mano. Así creé Atlas, un globo 3D que averigua dónde empieza cada viaje."
 date: 2027-01-02
 draft: false
 format: articulo

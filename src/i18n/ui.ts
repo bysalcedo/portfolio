@@ -22,9 +22,9 @@ export const seek = {
 
 export const ui = {
   es: {
-    'site.title': 'Daniel Salcedo Rodríguez | Arquitecto multicloud',
+    'site.title': 'Daniel Salcedo Rodríguez | Cloud, SRE y ciberseguridad',
     'site.description':
-      'Desde Cantabria lidero un equipo multicloud en Minsait. En Ebro, mi laboratorio de Kubernetes, documento pruebas de recuperación y alta disponibilidad.',
+      'Daniel Salcedo Rodríguez, ingeniero cloud de Cantabria: SRE, Kubernetes y ciberseguridad en Ebro, su homelab, con postmortems y pruebas reales.',
     'nav.cases': 'Casos',
     'nav.home': 'Inicio',
     'nav.blog': 'Blog',
@@ -33,7 +33,7 @@ export const ui = {
     'skip': 'Saltar al contenido',
 
     'hero.eyebrow': 'Technical Lead y arquitecto multicloud · Cantabria',
-    'hero.h1': 'Daniel Salcedo',
+    'hero.h1': 'Daniel Salcedo Rodríguez',
     'hero.sentence': 'Dirijo un equipo de cuatro ingenieros en Minsait y diseño plataformas multicloud. En Ebro, mi laboratorio de Kubernetes, pruebo cómo recuperar datos y mantener el servicio cuando falla un nodo.',
     'hero.action': 'Ver los casos',
     'hero.cv': 'CV',
@@ -122,6 +122,10 @@ export const ui = {
     'post.toc': 'En esta página',
     'post.related': 'Sigue leyendo',
     'cases.related': 'Casos relacionados',
+    'blog.related': 'Artículos relacionados',
+    'share.note': 'Daniel Salcedo Rodríguez cuenta en X lo que se rompe en su homelab y cómo lo arregla.',
+    'share.follow': 'Seguir a @bysalcedolab',
+    'share.post': 'Compartir en X',
     'cases.filter': 'Filtrar por tema',
     'cases.filterAll': 'Todos',
     'cases.count': '{n} casos',
@@ -145,9 +149,9 @@ export const ui = {
     '404.back': 'Volver al inicio',
   },
   en: {
-    'site.title': 'Daniel Salcedo Rodríguez | Multicloud Architect',
+    'site.title': 'Daniel Salcedo Rodríguez | Cloud, SRE and Cybersecurity',
     'site.description':
-      'Based in Cantabria, Spain, I lead a multicloud team at Minsait. In Ebro, my Kubernetes lab, I document recovery and high availability tests.',
+      'Daniel Salcedo Rodríguez, cloud engineer based in Cantabria, Spain: SRE, Kubernetes and cybersecurity in Ebro, his homelab, with real postmortems.',
     'nav.cases': 'Case studies',
     'nav.home': 'Home',
     'nav.blog': 'Blog',
@@ -156,7 +160,7 @@ export const ui = {
     'skip': 'Skip to content',
 
     'hero.eyebrow': 'Technical Lead and Multicloud Architect · Cantabria, Spain',
-    'hero.h1': 'Daniel Salcedo',
+    'hero.h1': 'Daniel Salcedo Rodríguez',
     'hero.sentence': 'I lead a team of four engineers at Minsait and design multicloud platforms. In Ebro, my personal Kubernetes lab, I test how to recover data and keep services running when a node fails.',
     'hero.action': 'See the case studies',
     'hero.cv': 'CV',
@@ -245,6 +249,10 @@ export const ui = {
     'post.toc': 'On this page',
     'post.related': 'Keep reading',
     'cases.related': 'Related case studies',
+    'blog.related': 'Related articles',
+    'share.note': 'Daniel Salcedo Rodríguez shares on X what breaks in his homelab and how he fixes it.',
+    'share.follow': 'Follow @bysalcedolab',
+    'share.post': 'Share on X',
     'cases.filter': 'Filter by topic',
     'cases.filterAll': 'All',
     'cases.count': '{n} case studies',

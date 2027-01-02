@@ -1,6 +1,7 @@
 ---
 title: "Ansible Galaxy didn't crash: it was taken offline over a security incident"
 description: "I pointed my downloads somewhere else to get unstuck and forgot about it. The next day the real reason came out, and I had to work out what I had pulled from Galaxy in December."
+seoDescription: "Ansible Galaxy went offline over a security incident. How I checked what I had downloaded from Galaxy during December."
 date: 2026-12-31
 draft: false
 format: postmortem

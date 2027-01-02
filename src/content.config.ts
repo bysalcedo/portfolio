@@ -5,6 +5,8 @@ import { z } from 'astro/zod';
 const base = z.object({
   title: z.string(),
   description: z.string(),
+  // Meta description corta (max. 160). El texto visible bajo el H1 sigue siendo `description`.
+  seoDescription: z.string().max(160).optional(),
   date: z.coerce.date(),
   // Ultima revision de fondo: dateModified en JSON-LD y lastmod en el sitemap.
   updated: z.coerce.date().optional(),

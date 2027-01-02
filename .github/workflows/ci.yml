@@ -52,6 +52,8 @@ jobs:
 
       - run: npm run build
 
+      - run: npm run check:seo
+
       # Tras el build: revisa el fuente, public/ y dist/, que es lo que se publica.
       - name: Saneado del contenido publico
         env:
